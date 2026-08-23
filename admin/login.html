@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Ch Biostech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+  <div class="admin-card p-8 md:p-10 w-full max-w-md shadow-2xl relative overflow-hidden">
+    <!-- Accent glow top -->
+    <div class="absolute -top-24 -left-24 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="text-center mb-8 relative z-10">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <img src="/img/logo.svg" alt="Ch Biostech Logo" class="h-10 w-auto">
+      </div>
+      <h1 class="text-2xl font-bold text-slate-100 tracking-tight">Portail d'Administration</h1>
+      <p class="text-sm text-slate-400 mt-1">Connectez-vous pour gérer le catalogue Ch Biostech</p>
+    </div>
+
+    <div id="error-alert" class="hidden mb-6 p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center gap-3">
+      <span class="material-symbols-outlined text-rose-400 text-lg">error</span>
+      <span id="error-msg">Identifiants incorrects</span>
+    </div>
+
+    <form id="login-form" class="space-y-5 relative z-10">
+      <div>
+        <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Adresse Email</label>
+        <div class="relative">
+          <input type="email" id="email" required placeholder="admin@chbiostech.cd" class="input-field pl-10" autocomplete="email">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-500 text-lg">mail</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Mot de passe</label>
+        <div class="relative">
+          <input type="password" id="password" required placeholder="••••••••" class="input-field pl-10 pr-10" autocomplete="current-password">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-500 text-lg">lock</span>
+          <button type="button" id="toggle-pwd" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 transition-colors">
+            <span class="material-symbols-outlined text-lg" id="eye-icon">visibility</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn-primary w-full justify-center py-3 text-base font-semibold mt-4">
+        <span>Se connecter</span>
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </button>
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-white/5 text-center text-xs text-slate-500 relative z-10">
+      <a href="/" class="text-slate-400 hover:text-emerald-400 transition-colors inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        Retour au site vitrine
+      </a>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    // Toggle password visibility
+    const togglePwd = document.getElementById('toggle-pwd');
+    const pwdInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eye-icon');
+    togglePwd.addEventListener('click', () => {
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.textContent = 'visibility_off';
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.textContent = 'visibility';
+      }
+    });
+
+    // Check if already logged in
+    if (localStorage.getItem('ch_admin_token')) {
+      window.location.href = '/nkolo-mboka';
+    }
+
+    // Submit handler
+    const loginForm = document.getElementById('login-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorAlert = document.getElementById('error-alert');
+    const errorMsg = document.getElementById('error-msg');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorAlert.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Erreur lors de la connexion');
+        }
+
+        // Store auth token & email
+        localStorage.setItem('ch_admin_token', data.token);
+        localStorage.setItem('ch_admin_email', data.email);
+
+        window.location.href = '/nkolo-mboka';
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorAlert.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+      }
+    });
+  </script>
+</body>
+</html>

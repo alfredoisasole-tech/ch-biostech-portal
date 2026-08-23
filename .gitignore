@@ -1,0 +1,31 @@
+# Dépendances Node.js
+node_modules/
+
+# Variables d'environnement (NE JAMAIS COMMITER !)
+.env
+.env.local
+.env.production
+
+# Prisma — génération du client (on garde le schema et les migrations)
+node_modules/.prisma/
+
+# Uploads locaux (images temporaires)
+uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build artifacts
+dist/
+build/

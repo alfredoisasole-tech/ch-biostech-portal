@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Catalogue - Ch Biostech</title>
+    <meta name="description" content="Découvrez notre catalogue de matériel informatique : ordinateurs, composants, périphériques, réseau et logiciels.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#131313", "surface-container-low": "#1c1b1b",
+                        "surface-container": "#201f1f", "surface-container-high": "#2a2a2a",
+                        "surface-container-highest": "#353534", "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939", "surface-variant": "#353534",
+                        "surface-dim": "#131313", "surface-tint": "#c6c6c7",
+                        "on-surface": "#e5e2e1", "on-surface-variant": "#c4c7c8",
+                        "on-background": "#e5e2e1", "background": "#131313",
+                        "primary": "#ffffff", "on-primary": "#2f3131",
+                        "primary-container": "#e2e2e2", "primary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e2e1", "inverse-on-surface": "#313030",
+                        "inverse-primary": "#5d5f5f",
+                        "secondary": "#41e575", "on-secondary": "#003915",
+                        "secondary-container": "#06c85d", "on-secondary-container": "#004d1f",
+                        "tertiary": "#ffffff", "on-tertiary": "#342f2d",
+                        "error": "#ffb4ab", "on-error": "#690005",
+                        "outline": "#8e9192", "outline-variant": "#444748",
+                        "border-subtle": "rgba(255, 255, 255, 0.14)",
+                        "border-strong": "rgba(255, 255, 255, 0.24)",
+                        "text-secondary": "#A3A3A3", "text-tertiary": "#666666"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px", "margin-mobile": "24px",
+                        "section-v-desktop": "128px", "container-max": "1400px",
+                        "gutter": "24px", "section-v-mobile": "80px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Manrope"], "nav-link": ["Manrope"],
+                        "headline-md": ["Manrope"], "hero-display-mobile": ["Manrope"],
+                        "label-caps": ["Inter"], "body-md": ["Manrope"],
+                        "hero-display": ["Manrope"], "headline-lg": ["Manrope"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.7", fontWeight: "400" }],
+                        "nav-link": ["14px", { lineHeight: "1", fontWeight: "500" }],
+                        "headline-md": ["30px", { lineHeight: "1.3", fontWeight: "700" }],
+                        "hero-display-mobile": ["42px", { lineHeight: "1.1", fontWeight: "800" }],
+                        "label-caps": ["12px", { lineHeight: "1", letterSpacing: "0.12em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "hero-display": ["80px", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["52px", { lineHeight: "1.2", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-surface text-on-surface font-body-md overflow-x-hidden">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/82 backdrop-blur-lg border-b border-border-subtle transition-all duration-300">
+    <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <a class="flex items-center gap-3" href="index.html">
+            <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-nav-link text-nav-link transition-opacity duration-300 hover:text-primary" href="index.html" data-nav-page="index.html">Accueil</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300 hover:text-primary" href="catalogue.html" data-nav-page="catalogue.html">Catalogue</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300 hover:text-primary" href="services.html" data-nav-page="services.html">Services</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300 hover:text-primary" href="contact.html" data-nav-page="contact.html">À propos &amp; Contact</a>
+        </div>
+        <a class="hidden md:flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-[10px] font-nav-link text-nav-link hover:opacity-90 transition-opacity" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech, je consulte votre catalogue.">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+            WhatsApp
+        </a>
+        <button class="md:hidden text-primary" id="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="md:hidden mobile-menu bg-surface border-t border-border-subtle" id="mobile-menu">
+        <div class="flex flex-col px-margin-mobile py-6 gap-4">
+            <a class="font-nav-link text-nav-link py-2" href="index.html" data-nav-page="index.html">Accueil</a>
+            <a class="font-nav-link text-nav-link py-2" href="catalogue.html" data-nav-page="catalogue.html">Catalogue</a>
+            <a class="font-nav-link text-nav-link py-2" href="services.html" data-nav-page="services.html">Services</a>
+            <a class="font-nav-link text-nav-link py-2" href="contact.html" data-nav-page="contact.html">À propos &amp; Contact</a>
+            <a class="bg-[#25D366] text-white px-5 py-3 rounded-[10px] font-nav-link text-nav-link text-center mt-2" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech, je consulte votre catalogue.">
+                <span class="material-symbols-outlined align-middle mr-1" style="font-variation-settings: 'FILL' 1;">chat</span>WhatsApp
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 md:pt-32 pb-section-v-mobile md:pb-section-v-desktop px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full relative z-10 bg-surface">
+    <!-- Header Section -->
+    <div class="scroll-reveal mb-12 md:mb-16">
+        <h1 id="catalog-title" class="font-headline-lg text-headline-lg text-primary mb-4">Catalogue Hardware</h1>
+        <p class="font-body-lg text-text-secondary max-w-2xl">
+            <span id="catalog-subtitle">Explorez notre gamme de composants et de systèmes de haute performance.</span>
+            <span id="catalog-intro" class="text-on-surface block mt-2">Notre catalogue présente une sélection. De nombreux autres produits sont disponibles directement en boutique.</span>
+        </p>
+    </div>
+
+    <!-- Filters (dynamically populated from API) -->
+    <div class="scroll-reveal flex flex-wrap gap-4 mb-12 border-b border-border-subtle pb-6" id="filter-bar">
+        <button class="filter-btn active px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors" data-filter="Tous">Tous</button>
+    </div>
+
+    <!-- Product Grid (dynamically populated from API) -->
+    <div class="scroll-reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter min-h-[300px]" id="product-grid">
+        <!-- Skeleton Loader -->
+        <div class="glass-panel rounded-xl p-8 animate-pulse text-center col-span-full text-text-secondary py-16">
+            <span class="material-symbols-outlined text-4xl mb-3 text-secondary animate-spin inline-block">sync</span>
+            <p>Chargement des produits du catalogue...</p>
+        </div>
+    </div>
+</main>
+
+<!-- WhatsApp Selection Floating Bar -->
+<div class="bg-surface-container/90 backdrop-blur-xl font-label-caps text-label-caps fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full w-auto min-w-[280px] border border-secondary-container shadow-lg shadow-secondary-container/20 flex justify-center items-center p-2 z-40 transition-transform duration-300 translate-y-32" id="whatsapp-bar">
+    <button class="bg-secondary text-on-secondary rounded-full px-6 py-3 flex items-center gap-2 hover:scale-105 transition-transform w-full justify-center" id="send-whatsapp-btn">
+        <span class="material-symbols-outlined">chat</span>
+        <span id="selection-count">0</span> produits sélectionnés — Envoyer sur WhatsApp
+    </button>
+</div>
+
+<!-- Footer -->
+<footer class="scroll-reveal bg-surface-container-lowest w-full py-section-v-desktop border-t border-border-subtle mt-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="col-span-1 md:col-span-2">
+            <a href="index.html" class="mb-4 block">
+                <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+            </a>
+            <p class="font-body-md text-text-secondary">© 2024 Ch Biostech. Excellence en maintenance et hardware.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a class="font-body-md text-text-secondary hover:text-primary transition-colors" href="index.html" data-footer-page="index.html">Accueil</a>
+            <a class="font-body-md text-text-secondary hover:text-primary transition-colors" href="catalogue.html" data-footer-page="catalogue.html">Catalogue</a>
+            <a class="font-body-md text-text-secondary hover:text-primary transition-colors" href="services.html" data-footer-page="services.html">Services</a>
+            <a class="font-body-md text-text-secondary hover:text-primary transition-colors" href="contact.html" data-footer-page="contact.html">À propos &amp; Contact</a>
+        </div>
+        <div>
+            <ul class="space-y-3">
+                <li class="text-text-secondary flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[20px]">schedule</span>
+                    Horaires: Lun-Sam 08h-17h
+                </li>
+                <li class="text-text-secondary flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[20px]">location_on</span>
+                    Galerie Léon Hôtel 2, Local 1, N° 218, Avenue Colonel Ebeya, Kinshasa Gombe
+                </li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const productGrid = document.getElementById('product-grid');
+        const filterBar = document.getElementById('filter-bar');
+        const whatsappBar = document.getElementById('whatsapp-bar');
+        const countDisplay = document.getElementById('selection-count');
+        const sendBtn = document.getElementById('send-whatsapp-btn');
+        const selectedProducts = new Set();
+        let productsData = [];
+
+        // 1. Fetch & Apply Catalog Settings
+        try {
+            const res = await fetch('/api/catalog-settings');
+            if (res.ok) {
+                const settings = await res.json();
+                if (settings.catalog_title) document.getElementById('catalog-title').textContent = settings.catalog_title;
+                if (settings.catalog_subtitle) document.getElementById('catalog-subtitle').textContent = settings.catalog_subtitle;
+                if (settings.catalog_intro) document.getElementById('catalog-intro').textContent = settings.catalog_intro;
+            }
+        } catch (e) {
+            console.warn('Could not load dynamic settings:', e);
+        }
+
+        // 2. Fetch & Render Categories Filters
+        try {
+            const catRes = await fetch('/api/categories');
+            if (catRes.ok) {
+                const categories = await catRes.json();
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = 'filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong';
+                    btn.dataset.filter = cat.name;
+                    btn.textContent = cat.name;
+                    filterBar.appendChild(btn);
+                });
+            }
+        } catch (e) {
+            console.warn('Could not load categories:', e);
+        }
+
+        // 3. Fetch & Render Products
+        try {
+            const prodRes = await fetch('/api/products');
+            if (prodRes.ok) {
+                productsData = await prodRes.json();
+                renderProducts(productsData);
+            } else {
+                productGrid.innerHTML = '<div class="col-span-full p-8 text-center text-text-secondary">Erreur lors du chargement des produits.</div>';
+            }
+        } catch (e) {
+            console.error('Error fetching products:', e);
+            productGrid.innerHTML = '<div class="col-span-full p-8 text-center text-text-secondary">Impossible de contacter le serveur.</div>';
+        }
+
+        function renderProducts(products) {
+            if (products.length === 0) {
+                productGrid.innerHTML = '<div class="col-span-full p-12 text-center text-text-secondary glass-panel rounded-xl">Aucun produit disponible pour le moment.</div>';
+                return;
+            }
+
+            productGrid.innerHTML = products.map(p => {
+                const categoryName = p.category?.name || 'Général';
+                const imageSrc = p.imageUrl || 'img/desktop.png';
+                const isSelected = selectedProducts.has(p.name);
+
+                return `
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col group product-card" data-category="${escapeHtml(categoryName)}">
+                    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+                        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" 
+                             src="${escapeHtml(imageSrc)}" 
+                             alt="${escapeHtml(p.name)}"
+                             onerror="this.src='img/desktop.png'">
+                        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">
+                            ${escapeHtml(categoryName)}
+                        </div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="font-headline-md text-[20px] text-primary mb-2">${escapeHtml(p.name)}</h3>
+                        <p class="font-body-md text-text-secondary mb-6 flex-grow">${escapeHtml(p.description || '')}</p>
+                        <button class="add-to-selection w-full border ${isSelected ? 'bg-primary text-on-primary border-primary' : 'border-border-subtle text-on-surface hover:border-primary hover:text-primary'} py-3 rounded-lg flex items-center justify-center gap-2 transition-colors" data-product-name="${escapeHtml(p.name)}">
+                            <span class="material-symbols-outlined">${isSelected ? 'check' : 'add'}</span>
+                            <span>${isSelected ? 'Sélectionné' : 'Ajouter à ma demande'}</span>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            bindSelectionEvents();
+            setupFilterEvents();
+
+            // Check URL param ?filter=...
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            if (filterParam) {
+                applyFilter(filterParam);
+            }
+        }
+
+        // Bind WhatsApp product selection
+        function bindSelectionEvents() {
+            document.querySelectorAll('.add-to-selection').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productName = this.dataset.productName;
+                    const isSelected = selectedProducts.has(productName);
+
+                    if (isSelected) {
+                        this.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+                        this.classList.add('border-border-subtle', 'text-on-surface');
+                        this.innerHTML = '<span class="material-symbols-outlined">add</span> <span>Ajouter à ma demande</span>';
+                        selectedProducts.delete(productName);
+                    } else {
+                        this.classList.remove('border-border-subtle', 'text-on-surface');
+                        this.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+                        this.innerHTML = '<span class="material-symbols-outlined">check</span> <span>Sélectionné</span>';
+                        selectedProducts.add(productName);
+                    }
+
+                    countDisplay.textContent = selectedProducts.size;
+                    countDisplay.parentElement.classList.add('animate-pop');
+                    setTimeout(() => countDisplay.parentElement.classList.remove('animate-pop'), 300);
+
+                    if (selectedProducts.size > 0) {
+                        whatsappBar.classList.remove('translate-y-32');
+                    } else {
+                        whatsappBar.classList.add('translate-y-32');
+                    }
+                });
+            });
+        }
+
+        // WhatsApp Send handler
+        sendBtn.addEventListener('click', () => {
+            if (selectedProducts.size === 0) return;
+            const productList = Array.from(selectedProducts).map((p, i) => `${i + 1}. ${p}`).join('\n');
+            const message = `Bonjour Ch Biostech,\n\nJe suis intéressé(e) par les produits suivants :\n\n${productList}\n\nPouvez-vous me donner plus d'informations (disponibilité, options) ?\n\nMerci !`;
+            window.open(getWhatsAppURL(message), '_blank');
+        });
+
+        // Setup filter click listeners
+        function setupFilterEvents() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyFilter(btn.dataset.filter);
+                });
+            });
+        }
+
+        function applyFilter(category) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-primary', 'text-on-primary', 'border-primary');
+                b.classList.add('border-border-subtle', 'text-on-surface');
+                if (b.dataset.filter.toLowerCase() === category.toLowerCase()) {
+                    b.classList.add('active');
+                }
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const cardCat = card.dataset.category.toLowerCase();
+                if (category === 'Tous' || cardCat === category.toLowerCase()) {
+                    card.style.display = '';
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(15px)';
+                    requestAnimationFrame(() => {
+                        card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    });
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+    });
+</script>
+</body>
+</html>

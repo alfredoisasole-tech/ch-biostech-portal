@@ -1,0 +1,389 @@
+<!DOCTYPE html><html class="dark scroll-smooth" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Ch Biostech - Tout votre univers informatique</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#cec5c1",
+                        "on-primary": "#2f3131",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#1f1b19",
+                        "secondary-fixed-dim": "#3de273",
+                        "text-secondary": "#A3A3A3",
+                        "secondary-container": "#06c85d",
+                        "on-secondary-container": "#004d1f",
+                        "surface-container": "#201f1f",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#eae1dd",
+                        "on-secondary": "#003915",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#636565",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#002109",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-secondary-fixed-variant": "#005322",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#444748",
+                        "primary-container": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#8e9192",
+                        "background": "#131313",
+                        "border-strong": "rgba(255, 255, 255, 0.24)",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#eae1dd",
+                        "on-tertiary-fixed-variant": "#4b4643",
+                        "secondary": "#41e575",
+                        "on-tertiary": "#342f2d",
+                        "surface-tint": "#c6c6c7",
+                        "inverse-primary": "#5d5f5f",
+                        "on-tertiary-container": "#696360",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#66ff8e",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed-variant": "#454747",
+                        "border-subtle": "rgba(255, 255, 255, 0.14)",
+                        "text-tertiary": "#666666",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "section-v-desktop": "128px",
+                        "container-max": "1400px",
+                        "gutter": "24px",
+                        "section-v-mobile": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "nav-link": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "hero-display-mobile": ["Manrope"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Manrope"],
+                        "hero-display": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "nav-link": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "hero-display-mobile": ["42px", { "lineHeight": "1.1", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "hero-display": ["80px", { "lineHeight": "1.05", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["52px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        
+        .hardware-card {
+            background: #111111;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.3s ease;
+        }
+        
+        .hardware-card:hover {
+            border-color: rgba(255, 255, 255, 0.24);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #131313;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .greeting-text {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .greeting-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Ambient gradient for dark theme */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(65, 229, 117, 0.05) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-secondary selection:text-on-secondary" style="overflow: auto;">
+<!-- Splash Screen Animation -->
+<div class="splash-screen fade-out" id="splash">
+<img alt="Logo Ch Biostech" class="w-32 h-32 mb-8 transition-opacity duration-1000" id="splash-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd2SfjSEhWiuXxLnEQa8i6Ej-xEfaHBSWsPhG4e9XTRXiZ_Ci8QiVFHAVupUitALkbYXU0ir64kK3cnUty3bnN4QMLewEN5ITAy_AyhRgsL2_LlJvoyvK8Ju0OfC1wJOaCgxGRlhZIrJG-D7IiXWPhQs3eE8ciUch1KVwwSdGGPULCkUGUUweSZPPUKEPrdQalqC-pk-_wLE6QYACF48IM9YEMY4UH6p2S5tf7x0_C0ZMe9szpwb4O">
+<div class="relative h-12 w-full flex justify-center items-center font-headline-md text-headline-md text-primary">
+<span class="greeting-text" id="g1">Mbote</span>
+<span class="greeting-text" id="g2">Jambo</span>
+<span class="greeting-text" id="g3">Mbote</span>
+<span class="greeting-text greeting-active" id="g4">Moyo</span>
+</div>
+</div>
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/82 backdrop-blur-lg border-b border-border-subtle transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary tracking-tight" href="#">Ch Biostech</a>
+<div class="hidden md:flex items-center gap-8"><a class="font-nav-link text-nav-link text-primary font-bold" href="#">Accueil</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#catalogue">Catalogue</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#services">Services</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#propos">À propos &amp; Contact</a>
+</div>
+<a class="hidden md:flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-[10px] font-nav-link text-nav-link hover:opacity-90 transition-opacity" href="https://wa.me/1234567890">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                WhatsApp
+            </a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center ambient-glow px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-surface/80 z-10"></div>
+<img class="w-full h-full object-cover" data-alt="High-end computer hardware components scattered elegantly on a dark sleek studio table. Motherboards, GPUs, and sleek laptops bathed in dramatic, moody cinematic lighting. Deep blacks with sharp white highlights creating a premium, sophisticated aesthetic. Professional tech studio environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxr1COFAVgGiCae6dCgSTJT83jaus_kzrSVz40aZ-mNfVwObqYxRt--FdBSDlHgmjpaAY4fIYTVAVdHdSXoiPvVk-gkRtvaLt89jVA2A8GxQmx_0hCw9Hc-XNXT_TdVY3r5XxhnocNSHEaNFEg7fSZfnFxmYigCdSgklYRtFfYL4trqEY2rn7HQ8URU5SoV9MIfIHW0NPcGuellqmIsnR8RcB9jkoUnhmeaLmx-xeDXIjx8D_zfM05">
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 flex flex-col gap-6">
+<h1 class="font-hero-display-mobile text-hero-display-mobile md:font-hero-display md:text-hero-display text-primary max-w-4xl">
+                        Tout votre univers informatique, <span class="text-surface-tint">au même endroit.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Vente de matériel haut de gamme et services de maintenance experts. Conçu pour les professionnels exigeants et les passionnés de technologie.
+                    </p>
+<div class="flex flex-wrap gap-4 mt-4">
+<a class="bg-[#F5F5F5] text-black px-8 py-4 rounded-[10px] font-nav-link text-nav-link hover:bg-white transition-colors" href="#catalogue">
+                            Explorer le catalogue
+                        </a>
+<a class="border border-border-subtle text-primary px-8 py-4 rounded-[10px] font-nav-link text-nav-link hover:bg-surface-container transition-colors flex items-center gap-2" href="https://wa.me/1234567890">
+<span class="material-symbols-outlined">chat</span>
+                            WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Univers Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface-container-lowest border-y border-border-subtle">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row gap-16 items-center justify-between">
+<div class="md:w-1/2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary mb-6">Bien plus que ce que vous voyez en ligne.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                        Notre boutique physique abrite un inventaire vaste et méticuleusement sélectionné. Si vous ne le trouvez pas ici, notre équipe de spécialistes l'a probablement en stock ou peut le sourcer pour vous avec une précision d'orfèvre.
+                    </p>
+<a class="inline-flex items-center gap-2 text-primary border-b border-primary pb-1 hover:text-surface-tint transition-colors" href="#contact">
+                        Visiter notre boutique <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="md:w-1/2 w-full aspect-video glass-panel rounded-xl overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-surface to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Interior of a luxury tech boutique. Sleek dark display shelves illuminated by precise, cool white LED strips. High-end PC components, sleek monitors, and professional networking gear arranged like fine art in a gallery. Minimalist aesthetic, deep contrast, sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzAP3JdGnQ7sh2ro4vNX1NESHAJnImr2zq0kWZmzhcvUEuTzDOB1f2cavi9mnQ9kDLEU3Iw-zVl2g8rkTccGCAqYIl9RwU3YYUrvowxBbhud3Pyki1-u3U2cz1MoYlo3w9XoWf2e3FGykjJF8G0r1ELTttqujArSQ2I1A-BOLK1YiksVvmMHmYs-AoMPVAdZinlrdZCKpbTZ8YJWtmUeSuG5epS1EDPjyQCEwvzZN1oP51jdjyeWzb">
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface" id="services">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-md text-headline-md text-primary mb-12">Nos domaines d'expertise</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Ordinateurs -->
+<a href="catalogue.html?filter=ordinateur" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Ordinateurs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Stations de travail, portables pro et configurations sur mesure.</p>
+</a>
+<!-- Composants -->
+<a href="catalogue.html?filter=composant" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Composants</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Processeurs, cartes graphiques, stockage et refroidissement de pointe.</p>
+</a>
+<!-- Périphériques -->
+<a href="catalogue.html?filter=peripherique" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">keyboard</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Périphériques</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Écrans haute fidélité, claviers mécaniques et accessoires ergonomiques.</p>
+</a>
+<!-- Gaming -->
+<a href="catalogue.html?filter=gaming" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Gaming</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Équipement hautes performances pour une immersion totale.</p>
+</a>
+</div>
+</div>
+</section>
+<!-- Featured Products Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface-container-lowest" id="catalogue">
+<div class="max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline-md text-headline-md text-primary">Sélection de la semaine</h2>
+<a class="hidden md:inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#catalogue">
+                        Voir tout <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product 1 -->
+<div class="hardware-card rounded-xl overflow-hidden group flex flex-col"><div class="aspect-square bg-surface-container relative overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByF8dvgIm1chBzLt3Zl4UFb_vMOvAql4OpTO2hUCoeZSIOivyuhuSQQ7ApWiSqx7DM36tIMsFFJNIijAMabGTq_4Jr62hWkf7FVKdSCuDaUq6aw4jBBZeR1-e6MwIJbEQraXW5zf_n3U_rw464oxAaU1546MzXTMTSqi1MCy34k7FwBYRsc3k6G1xeTYPhCTsQwmidRoTL9ORAffjPb0trVNekv20YA2Tc1pwVQAZVw3wiDeOwR7cQ" alt="HP EliteBook 840"></div><div class="p-6 flex flex-col flex-grow"><h3 class="font-body-md text-body-md text-primary font-bold mb-2">HP EliteBook 840</h3><p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">Performance et élégance pour les professionnels exigeants.</p><a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="https://wa.me/1234567890">En savoir plus</a></div></div>
+<!-- Product 2 -->
+<div class="hardware-card rounded-xl overflow-hidden group flex flex-col"><div class="aspect-square bg-surface-container relative overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXrgf3PZJThDb6WPwotIiWGMBCluXoqtx0s6kVcudC2491Pxsef-khJq5goaqmikx6iHycaIA0-PMsw5BPzjrQxoqtdi-8OFBAsBkvgBxNAjlGwtx0nzypM-gp9XAGoD6Aj47cXamoDlewGNeCx3MgzwTszq_4UQ1TOVE7T2zd3trMxuER7WeGkF36KL9uhEcpbr-End03VQuUiME8eA0Z3y6PER42LaZ84fP9DuRfLmYTYtrwZZb8" alt="HP ProBook Business"></div><div class="p-6 flex flex-col flex-grow"><h3 class="font-body-md text-body-md text-primary font-bold mb-2">HP ProBook Business</h3><p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">La fiabilité au service de votre productivité quotidienne.</p><a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="https://wa.me/1234567890">En savoir plus</a></div></div>
+<!-- Product 3 -->
+<div class="hardware-card rounded-xl overflow-hidden group flex flex-col"><div class="aspect-square bg-surface-container relative overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuv_jBErc9c1pHMVE9NqyvWa8c4v63EwOrIITGdtA4TApY3Ld3XB9TXzgjFFRMhRoxgxy3RhRlrbItmM2WcXW7rmf1KQVkH6uUUHzqG9buK6l9MfVlLYa0e3mi5EJkh4EDNEzyzWmsP09557LmLNLe0zubaJzIj7fVzYeo7PdC5nwB7GDjojIbL8ouXF6C0DC_fFKGKIBvQPejVSMV4O5bpnPk7TNmqDPtuV_IwFhyHT-hajT-JYp" alt="Lenovo Legion 9i"></div><div class="p-6 flex flex-col flex-grow"><h3 class="font-body-md text-body-md text-primary font-bold mb-2">Lenovo Legion 9i</h3><p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">Puissance extrême pour le gaming et la création intensive.</p><a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="https://wa.me/1234567890">En savoir plus</a></div></div>
+<!-- Product 4 -->
+<div class="hardware-card rounded-xl overflow-hidden group flex flex-col"><div class="aspect-square bg-surface-container relative overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtsuwhhc2YxxEoCSjuNVLhyrgJWDzBz07cjHbsxnQAUItzmRziOCWtwGY-VJ-UQPkS6Fk_B5x-n4PCgw1Qt8WPhTp36pr_CJWp4Mc05GGBt5S9kM8dwQSE0jhTM1-Q1xdeVN2RAHqI8tWRlge53NLCFEzaUL5MaXqFqJOiE_LUcN5EgiWKCdev1KVK-lkurFIG4J8fGEZXMBqBxnsUl_WHye3jYu7mCNKSqUeJWaToMpV0Xui4NRAy" alt="Dell Latitude 7440"></div><div class="p-6 flex flex-col flex-grow"><h3 class="font-body-md text-body-md text-primary font-bold mb-2">Dell Latitude 7440</h3><p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">L'outil de travail robuste par excellence avec finition carbone.</p><a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="https://wa.me/1234567890">En savoir plus</a></div></div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar / FAB for Mobile -->
+<div class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full w-auto min-w-[280px] shadow-lg shadow-secondary-container/20 flex justify-center items-center p-2 z-40 border border-secondary-container">
+<a class="bg-secondary text-on-secondary rounded-full px-6 py-3 flex items-center gap-2 hover:scale-105 transition-transform animate-pulse-subtle w-full justify-center" href="https://wa.me/1234567890">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-label-caps text-label-caps uppercase">Envoyer sur WhatsApp</span>
+</a>
+</div>
+<!-- Floating Action Button Desktop -->
+<a class="hidden md:flex fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:scale-110 transition-transform z-40 items-center justify-center" href="https://wa.me/1234567890">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-section-v-desktop border-t border-border-subtle" id="contact">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md text-primary mb-4">Ch Biostech</div>
+<p class="font-body-md text-body-md text-text-secondary max-w-md">
+                    Excellence en maintenance et vente de matériel informatique. Votre partenaire technologique de confiance.
+                </p>
+<div class="mt-8 font-body-md text-body-md text-text-secondary">
+                    © 2024 Ch Biostech. Excellence en maintenance et hardware.
+                </div>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary mb-4 font-bold">Navigation</h4>
+<ul class="flex flex-col gap-3 font-body-md text-body-md"><li class=""><a class="text-text-secondary hover:text-primary transition-colors" href="#catalogue">Catalogue</a></li>
+<li class=""><a class="text-text-secondary hover:text-primary transition-colors" href="#services">Services</a></li>
+<li class=""><a class="text-text-secondary hover:text-primary transition-colors" href="#propos">À propos &amp; Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-primary mb-4 font-bold">Informations</h4>
+<ul class="flex flex-col gap-3 font-body-md text-body-md">
+<li class="text-text-secondary flex items-start gap-2">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+                        Horaires: Lun-Sam 08h-19h
+                    </li>
+<li class="text-text-secondary flex items-start gap-2">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+                        Kinshasa, RDC
+                    </li>
+</ul>
+</div>
+</div>
+</footer>
+<script>
+        // Splash Screen Animation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('splash');
+            const logo = document.getElementById('splash-logo');
+            const greetings = ['g1', 'g2', 'g3', 'g4'];
+            
+            // Show logo
+            setTimeout(() => {
+                logo.classList.remove('opacity-0');
+            }, 100);
+
+            let delay = 1000;
+            
+            // Sequential greetings
+            greetings.forEach((id, index) => {
+                setTimeout(() => {
+                    // Hide previous if exists
+                    if (index > 0) {
+                        document.getElementById(greetings[index-1]).classList.remove('greeting-active');
+                    }
+                    // Show current
+                    document.getElementById(id).classList.add('greeting-active');
+                }, delay);
+                delay += 800; // Duration each greeting is visible
+            });
+
+            // Fade out splash screen
+            setTimeout(() => {
+                splash.classList.add('fade-out');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }, delay + 500);
+            
+            // Initial body setup
+            document.body.style.overflow = 'hidden';
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+</body></html>

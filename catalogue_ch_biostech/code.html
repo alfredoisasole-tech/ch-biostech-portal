@@ -1,0 +1,453 @@
+<!DOCTYPE html><html class="dark" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Catalogue - Ch Biostech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#cec5c1",
+                        "on-primary": "#2f3131",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#1f1b19",
+                        "secondary-fixed-dim": "#3de273",
+                        "text-secondary": "#A3A3A3",
+                        "secondary-container": "#06c85d",
+                        "on-secondary-container": "#004d1f",
+                        "surface-container": "#201f1f",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#eae1dd",
+                        "on-secondary": "#003915",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#636565",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#002109",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-secondary-fixed-variant": "#005322",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#444748",
+                        "primary-container": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#8e9192",
+                        "background": "#131313",
+                        "border-strong": "rgba(255, 255, 255, 0.24)",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#eae1dd",
+                        "on-tertiary-fixed-variant": "#4b4643",
+                        "secondary": "#41e575",
+                        "on-tertiary": "#342f2d",
+                        "surface-tint": "#c6c6c7",
+                        "inverse-primary": "#5d5f5f",
+                        "on-tertiary-container": "#696360",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#66ff8e",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed-variant": "#454747",
+                        "border-subtle": "rgba(255, 255, 255, 0.14)",
+                        "text-tertiary": "#666666",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "section-v-desktop": "128px",
+                        "container-max": "1400px",
+                        "gutter": "24px",
+                        "section-v-mobile": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "nav-link": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "hero-display-mobile": ["Manrope"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Manrope"],
+                        "hero-display": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "nav-link": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "hero-display-mobile": ["42px", { "lineHeight": "1.1", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "hero-display": ["80px", { "lineHeight": "1.05", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["52px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background-color: theme('colors.surface');
+            border: 1px solid theme('colors.border-subtle');
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: theme('colors.border-strong');
+            transform: scale(1.02);
+        }
+        .filter-btn.active {
+            background-color: theme('colors.primary');
+            color: theme('colors.on-primary');
+            border-color: theme('colors.primary');
+        }
+        
+        /* Product Selection Counter Animation */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface/82 backdrop-blur-lg font-nav-link text-nav-link fixed top-0 w-full z-50 border-b border-border-subtle transition-all duration-300 hidden md:flex">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="font-headline-md text-headline-md font-bold text-primary">Ch Biostech</div>
+<div class="flex items-center gap-8"><a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">Accueil</a>
+<a class="text-primary font-bold hover:opacity-100" href="#">Catalogue</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">À propos &amp; Contact</a></div>
+<a class="bg-[#25D366] text-white px-6 py-2 rounded-lg font-bold hover:scale-105 transition-transform flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                WhatsApp
+            </a>
+</div>
+</nav>
+<!-- Mobile Header Fallback (Simplified for fixed top structure) -->
+<header class="md:hidden bg-surface/90 backdrop-blur-md fixed top-0 w-full z-40 border-b border-border-subtle h-16 flex items-center justify-center">
+<div class="font-headline-md text-[24px] font-bold text-primary">Ch Biostech</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 md:pt-32 pb-section-v-mobile md:pb-section-v-desktop px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full relative z-10 bg-surface">
+<!-- Header Section -->
+<div class="mb-12 md:mb-16">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-primary mb-4">Catalogue Hardware</h1>
+<p class="font-body-lg text-text-secondary max-w-2xl">
+                Explorez notre gamme de composants et de systèmes de haute performance. 
+                <span class="text-on-surface block mt-2">Notre catalogue présente une sélection. De nombreux autres produits sont disponibles directement en boutique.</span>
+</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-4 mb-12 border-b border-border-subtle pb-6">
+<button class="filter-btn active px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors">Tous</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong">Ordinateurs</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong">Composants</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong">Périphériques</button>
+<button class="filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong">Réseau</button><button class="filter-btn px-6 py-2 rounded-full border border-border-subtle text-on-surface transition-colors hover:border-border-strong">Logiciels</button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"><!-- Ordinateurs -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Ordinateurs">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLsmWikNhmyUaqx0DXuGE4rGiGamezk1sk9B_oKCVcJPd6-ILtvQjnU0b5EGNg01JH9WXnZeY5DASWndaaicOLpgAcdFWPEMS3q6GThaoea29uzpzvHtVQVdo4bEcAdt0fSQwAttjBbPfWYGyjVwGtGJ7RTVlAmnGXxTruvxPdA2OqZWTRvL6I0knFI41_His_s1go2_ynDoamVKA6IQA4lEylyOAbzCbXkX1c_VzAtS20w28zUh2yr2Aw" alt="HP ProBook">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Ordinateurs</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">HP ProBook</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Ordinateur portable professionnel robuste et performant, idéal pour les entreprises.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Ordinateurs">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLvKbSwCHmIFWDLfsWYKaR0ZWD7NZaql_BsMlYRJq5-DduabilkrKyDBKi4tSkyBHP80MiENKreTsa4ozLUUjVbtywrMNEhsCosixxeVFXcWnOlk-3Un0PiT4Na8U-LJOls1OEGot8zxhc4JbBavW6Aqtft7wH_MpB1FkGJM6AJ4lPGan13L_rBNlFkIlouuW1k-4rkT0IyYpSnflcy0PxXglkpT_kiGu1KbURSFU82jBKbTDxzodunu2Zo" alt="Dell Latitude">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Ordinateurs</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Dell Latitude</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">La référence du PC portable business : fiabilité, sécurité et autonomie exceptionnelle.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Ordinateurs">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLvG74y79t7R0VpbLiO6OOXWpJ6SoU7T7ZxHdXBgTG0YMcReM_cpvsjPW6z70wccs86_EiaqGAjWlGrovz83bbvLE3kAekXIqdq-CJf6G1Jt8KBrg8FhWPE5uyfSP2sfa0-1YsFZ3V_YI_wwpcqxjQapZqLOtBRXBwhNvwKSdwNFo84lX9Q2gxFG9MpEeCw2lsFaLCp8DW15MY1t7elO54UCz7g9qv3Mv3w8sCsf_jyI707sZtkmqvUmfA8" alt="Lenovo Legion">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Ordinateurs</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Lenovo Legion</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Puissance brute pour le gaming et la création 3D. Design industriel et refroidissement optimisé.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Ordinateurs">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLs-8ARvuX2A9FVuqTOpZ-rBN8NFV7LdT0Ri3GCUXyVBvJDhYGJxqMUaqWkIxaIVcwJlyRSgDCxg4xiqajCCno0a0bWAhAMgGeMRK7oV-O9SGxV_L0ljaBnyNNP6r3oMrWAKETkOWrz_IyNiFdkZaCxbuQhuzazj5awfYMToGsrf1bnINknZ7LCnomhrljDS0C4vRgjaF5vnXUIhaEOyNQHc_osPjskh_FEuL1-FIf4coI20lQuqXbs5EpM" alt="HP EliteBook">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Ordinateurs</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">HP EliteBook</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Le summum de l'élégance et de la performance mobile. Châssis aluminium ultra-fin.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+
+<!-- Composants -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Composants">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6l-nMdnm9UXOb4NNC-FCDh2xvTrwuePNQvpm84rqSEHgDN5ZWCPGL1j1bmWEhTTajpWMQ-n5b9A-NcBFpd-zm9xLKEmVUk-MssLCHni9xNLAVH_BjkrL4k69wlxqtOa--f0h2-HJTIimWyuYtFxLNVDyK1PHR-VheB0Dt_k3k5G6Qd3cHSIEJMHW6RDT9sacP96vnzcnr2JbDDJysbqj1HC3i1IazfMWIKl0lcgj1OLdjytvcMisZ" alt="Batterie Laptop">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Composants</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Batterie Laptop</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Batteries de remplacement haute capacité pour tous modèles de PC portables.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Composants">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGOAM7I8Lxg6DBhRiHS-zhr2YEPm8AJ0kQkHRcqlJAHpgktKsZZBA4L6VOJHQQCGXNIeOy9ISY8Pgd-RWvEZVyVQ6ZyYTEnUkgPGqModBVDb4Jza9866M0DC8K4wWDkGZiWfSOo_e-KdouGx83EFxNz_5sfD6eS91xxlfGolTIpGjeLNUYTl7Nd6xycLTdH6oYhC11qDTzZ0TIGbphEp13VgQTP7Eo9eoG9VxG6AXHGumPyf46ZciD" alt="Clavier de remplacement">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Composants</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Clavier Laptop</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Claviers de rechange AZERTY/QWERTY pour une frappe précise et durable.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+
+<!-- Périphériques -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Périphériques">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM8HBiDcFgZQSwmAgJKFvgTZfk1juncu1YBzDy_pV_jX_wGuCF9AfpIR-Bj-xumCxhePW8TDDKLFVLMjI7bPpgkaZikchEDajTtDWF0gbQsm8mfQ39J5Fz_vkLM2oECetyhdNCFPGZO_F9yin5phBQMRITudVEGdpKMNgdVq0d38QM3VFWf_lvHCaAAZNYGPida8B8QeNB07jinn88mkMtREQqRZrdkxKsgjN88VctXWj3BoEHWQvK" alt="Souris Gaming">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Périphériques</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Souris Gaming Pro</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Capteur haute précision et ergonomie avancée pour une performance optimale.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Périphériques">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjhx54Su-hyTyRxPYMHRUGGPnyG0JNE1KkQwEbljoku879dPkYWUMWqBwtDrN55exH56p2_7b4qXtk58EsM3tLM6of0NG4TT0obmAliZsjDRa8IQK3nMzZN4NBOvmhIoQKlSpEeJ2FrynEAz9qz1iQm6hPLdetbDBeYc6PVZ2P1_HYGaKGPJWHPg7NeVxcRuq2Tudq7vTRXnyjqC6WvQgaGztp6rE_FLLTJ7TlF6L1AaxAre2XCt4t" alt="Moniteur 4K">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Périphériques</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Moniteur 4K UHD</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Écran haute résolution avec des couleurs vibrantes pour les professionnels de l'image.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+
+<!-- Réseau -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Réseau">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXn7DERTcuap6OFnWkjV03AtuMd0Iki1ymc8Gnk7fyJpZGMX6mLWJ6iND6lJBCRX3C7hVbiBuuztGPnPx7NpxcusWlPlmwz3zCMF12IVzi85HUDMNjJ0a9hzGv48pP8amURb9Vcwa2S94pAltsyqUjORqxINmQRYbwSbObUS9l5QNSi4Uq_yGs0-5pCzt-oOg4DHVZTKn1D4xNajGiR6e8cvvNITN4MLv4HLHMVO3LcqcaocKtrzGk" alt="Modem WiFi 6">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Réseau</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Routeur WiFi 6</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Vitesse ultra-rapide et couverture étendue pour tous vos appareils connectés.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Réseau">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGtEgx7rlkVa4rndLhpShc6cCNuZx1kF0fKme1vrveiaJE1yKHUYTv27YaaNBSP2I4dd4q4EGF7q_eFnfaWy70CLXoeNOxTXK4brb53VLdYZp2fG2yGxrc2nHChv9R0Kf6WbqjbAImOyL2wRQ12I79RH2E0LPUrAqgIx3a_ZfRkjREgdh1RgmpkJfQ8THazbe2ZD2vmIRss-finundwLHmtepwt3nF9jCfWsMy0DA9myrbXBLx8VDb" alt="Câble Ethernet CAT7">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Réseau</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Câble Ethernet CAT7</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Câblage haute performance pour une connexion stable et sans interférences.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+
+<!-- Logiciels -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Logiciels">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLt1VKMos3_2d78tAri9nnfGEkHGLfw8W5uFTioY-FWVWWvzAoXmkjTS4tkJ2bIRg-haIrgnuz0Ej560IhC2B_hS_eZ1aJcCrjpuJ95WYvq17CG1JBf_C1lKEUMKex65q0-eGApwmlr1vE1lftqCyzUZgnDW8i4WyFDVcMi5MtxlHnmnoucn_TKhavddYu7azbx33hjlPAHCvzSwoaVTyrIjZRmjUQJVrtgYWTnyIXkzRqPHnmy7G19AoH4" alt="Kaspersky Antivirus">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Logiciels</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Kaspersky Antivirus</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">Protection complète contre les cybermenaces et les logiciels malveillants.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group" data-category="Logiciels">
+    <div class="h-64 bg-surface-container-high relative overflow-hidden">
+        <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLsivBKmp8SVUWD_RFgJ9u5eubP8xGR6qtRr8REib3EvH2hse79OfkGUoc8IG7wTQcQeWVaTMKYoLpydhj33Lo-LiJSxIorkok68jdsFiKtisRQp20_S8K5svAQ0SqPZxBwvnlzXKLhQ5C9D55eHzIQje8QJdGsU0RnOjuSWfcJNiIkHWvMqt2ZATBVz3mEcEfs1WNCrDp2YuwVfm9p48GC1bs8ZJg_rONwspd3cOxaF9Sbv0YaRwCjsKjA" alt="Microsoft Office">
+        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded font-label-caps text-label-caps text-on-surface">Logiciels</div>
+    </div>
+    <div class="p-8 flex flex-col flex-grow">
+        <h3 class="font-headline-md text-[20px] text-primary mb-2">Microsoft Office 2024</h3>
+        <p class="font-body-md text-text-secondary mb-6 flex-grow">La suite bureautique incontournable pour booster votre productivité.</p>
+        <button class="add-to-selection w-full border border-border-subtle hover:border-primary text-on-surface hover:text-primary py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined">add</span>
+            Ajouter à ma demande
+        </button>
+    </div>
+</div></div>
+</main>
+<!-- BottomNavBar (WhatsApp Selection Floating Bar) -->
+<div class="bg-surface-container/90 backdrop-blur-xl font-label-caps text-label-caps fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full w-auto min-w-[280px] border border-secondary-container shadow-lg shadow-secondary-container/20 flex justify-center items-center p-2 z-40 transition-transform duration-300 translate-y-32" id="whatsapp-bar">
+<button class="bg-secondary text-on-secondary rounded-full px-6 py-3 flex items-center gap-2 hover:scale-105 transition-transform w-full justify-center">
+<span class="material-symbols-outlined">chat</span>
+<span id="selection-count" class="">0</span> produits sélectionnés - Envoyer sur WhatsApp
+        </button>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest font-body-md text-body-md w-full py-section-v-desktop border-t border-border-subtle mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md text-primary">Ch Biostech</div>
+<p class="text-text-secondary">© 2024 Ch Biostech. Excellence en maintenance et hardware.</p>
+</div>
+<div class="flex flex-col gap-2"><a class="text-primary hover:text-primary transition-colors" href="#">Catalogue</a>
+<a class="text-text-secondary hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-text-secondary hover:text-primary transition-colors" href="#">À propos &amp; Contact</a></div>
+<div class="flex flex-col gap-2">
+<span class="text-text-secondary">Horaires: Lun-Sam 08h-19h</span>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addButtons = document.querySelectorAll('.add-to-selection');
+            const whatsappBar = document.getElementById('whatsapp-bar');
+            const countDisplay = document.getElementById('selection-count');
+            let selectedCount = 0;
+
+            addButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const isSelected = this.classList.contains('bg-primary');
+                    
+                    if (isSelected) {
+                        this.classList.remove('bg-primary', 'text-on-primary');
+                        this.classList.add('border-border-subtle', 'text-on-surface');
+                        this.innerHTML = '<span class="material-symbols-outlined">add</span> Ajouter à ma demande';
+                        selectedCount--;
+                    } else {
+                        this.classList.remove('border-border-subtle', 'text-on-surface');
+                        this.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+                        this.innerHTML = '<span class="material-symbols-outlined">check</span> Sélectionné';
+                        selectedCount++;
+                    }
+
+                    countDisplay.textContent = selectedCount;
+                    countDisplay.parentElement.classList.add('animate-pop');
+                    setTimeout(() => countDisplay.parentElement.classList.remove('animate-pop'), 300);
+
+                    if (selectedCount > 0) {
+                        whatsappBar.classList.remove('translate-y-32');
+                    } else {
+                        whatsappBar.classList.add('translate-y-32');
+                    }
+                });
+            });
+
+            // Filter logic (visual only for mockup)
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-on-primary', 'border-primary');
+                        b.classList.add('border-border-subtle', 'text-on-surface');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-on-primary', 'border-primary');
+                    btn.classList.remove('border-border-subtle', 'text-on-surface');
+                });
+            });
+        });
+    </script>
+
+
+
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterParam = urlParams.get('filter');
+            
+            if (filterParam) {
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                filterButtons.forEach(btn => {
+                    if (btn.textContent.trim().toLowerCase() === filterParam.toLowerCase()) {
+                        btn.click();
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+</body></html>

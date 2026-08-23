@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 96" width="100%" height="100%">
+  <defs>
+    <g id="keycap">
+      <!-- Dark Red 3D Shadow/Side -->
+      <path d="M 10,7 L 10,13 L 2,39 A 4,4 0 0 0 6,42 L 30,42 A 4,4 0 0 0 34,39 L 34,33 A 4,4 0 0 1 30,36 L 6,36 A 4,4 0 0 1 2,33 L 10,7 Z" fill="#B51219" />
+      <!-- Bright Red Top Face -->
+      <path d="M 14,4 L 38,4 A 4,4 0 0 1 42,7 L 34,33 A 4,4 0 0 1 30,36 L 6,36 A 4,4 0 0 1 2,33 L 10,7 A 4,4 0 0 1 14,4 Z" fill="#FF1E27" />
+    </g>
+  </defs>
+
+  <!-- Keycaps Cluster Icon -->
+  <g transform="translate(5, 5)">
+    <!-- Bottom-Left Keycap -->
+    <use href="#keycap" x="6" y="42" />
+    <!-- Bottom-Right Keycap -->
+    <use href="#keycap" x="40" y="42" />
+    <!-- Top-Left Keycap with Orbit Symbol -->
+    <use href="#keycap" x="20" y="10" />
+    <!-- White Orbit Symbol on Top-Left Keycap -->
+    <g>
+      <circle cx="42" cy="30" r="2.5" fill="#ffffff" />
+      <ellipse cx="42" cy="30" rx="9" ry="3.5" fill="none" stroke="#ffffff" stroke-width="1.8" transform="rotate(35, 42, 30)" />
+      <ellipse cx="42" cy="30" rx="9" ry="3.5" fill="none" stroke="#ffffff" stroke-width="1.8" transform="rotate(-35, 42, 30)" />
+      <ellipse cx="42" cy="30" rx="9" ry="3.5" fill="none" stroke="#ffffff" stroke-width="1.8" transform="rotate(90, 42, 30)" />
+    </g>
+    <!-- Top-Right Keycap -->
+    <use href="#keycap" x="54" y="10" />
+  </g>
+
+  <!-- Typography Text -->
+  <text x="110" y="48" font-family="'Inter', 'Manrope', 'Segoe UI', sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-0.5px">Chbiostech</text>
+  <text x="110" y="68" font-family="'Inter', 'Manrope', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#ffffff" letter-spacing="0.8px" opacity="0.9">Multiservices Informatiques</text>
+</svg>

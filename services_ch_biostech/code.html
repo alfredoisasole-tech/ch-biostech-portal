@@ -1,0 +1,313 @@
+<!DOCTYPE html><html class="dark" lang="fr" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Services - Ch Biostech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#cec5c1",
+                        "on-primary": "#2f3131",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#1f1b19",
+                        "secondary-fixed-dim": "#3de273",
+                        "text-secondary": "#A3A3A3",
+                        "secondary-container": "#06c85d",
+                        "on-secondary-container": "#004d1f",
+                        "surface-container": "#201f1f",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#eae1dd",
+                        "on-secondary": "#003915",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#636565",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#002109",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-secondary-fixed-variant": "#005322",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#444748",
+                        "primary-container": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#8e9192",
+                        "background": "#131313",
+                        "border-strong": "rgba(255, 255, 255, 0.24)",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#eae1dd",
+                        "on-tertiary-fixed-variant": "#4b4643",
+                        "secondary": "#41e575",
+                        "on-tertiary": "#342f2d",
+                        "surface-tint": "#c6c6c7",
+                        "inverse-primary": "#5d5f5f",
+                        "on-tertiary-container": "#696360",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#66ff8e",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-fixed-variant": "#454747",
+                        "border-subtle": "rgba(255, 255, 255, 0.14)",
+                        "text-tertiary": "#666666",
+                        "primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "section-v-desktop": "128px",
+                        "container-max": "1400px",
+                        "gutter": "24px",
+                        "section-v-mobile": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "nav-link": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "hero-display-mobile": ["Manrope"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Manrope"],
+                        "hero-display": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "nav-link": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "hero-display-mobile": ["42px", { "lineHeight": "1.1", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.12em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "hero-display": ["80px", { "lineHeight": "1.05", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["52px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid theme('colors.border-subtle');
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: theme('colors.border-strong');
+            transform: scale(1.02);
+            background: rgba(20, 20, 20, 0.8);
+        }
+        .service-icon {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background relative min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/82 backdrop-blur-lg border-b border-border-subtle transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary" href="#">Ch Biostech</a>
+<div class="hidden md:flex items-center gap-8"><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">Accueil</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">Catalogue</a>
+<a class="font-nav-link text-nav-link text-primary font-bold" href="#">Services</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-primary transition-opacity duration-300 hover:opacity-100" href="#">À propos &amp; Contact</a>
+
+<a class="bg-[#25D366] text-white px-6 py-2 rounded-lg font-nav-link text-nav-link font-bold hover:opacity-90 transition-opacity" href="#">WhatsApp</a></div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-[120px] pb-section-v-mobile md:pb-section-v-desktop px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full relative z-10">
+<!-- Background decorative element -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[60%] h-[60%] rounded-full bg-surface-container-high opacity-20 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-fixed-dim opacity-5 blur-[150px]"></div>
+</div>
+<!-- Hero Section -->
+<section class="mb-24 text-center md:text-left relative z-10">
+<h1 class="font-hero-display-mobile text-hero-display-mobile md:font-hero-display md:text-hero-display text-primary mb-6 max-w-4xl">
+                Votre informatique mérite mieux qu'un simple dépannage.
+            </h1>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-2xl">
+                Expertise haut de gamme pour l'entretien, la réparation et l'optimisation de vos équipements informatiques.
+            </p>
+</section>
+<!-- Services Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-gutter relative z-10">
+<!-- Service: Maintenance -->
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-border-subtle mb-6 text-primary">
+<span class="material-symbols-outlined service-icon text-3xl">build</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-primary mb-3">Maintenance</h3>
+<p class="font-body-md text-text-secondary mb-8 flex-grow">Entretien préventif et nettoyage interne complet pour prolonger la durée de vie de vos machines.</p>
+<a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link group hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">chat</span>
+<span class="">Discuter sur WhatsApp</span>
+</a>
+</div>
+<!-- Service: Réparation -->
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-border-subtle mb-6 text-primary">
+<span class="material-symbols-outlined service-icon text-3xl">home_repair_service</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-primary mb-3">Réparation</h3>
+<p class="font-body-md text-text-secondary mb-8 flex-grow">Diagnostic précis et remplacement de composants défectueux avec des pièces certifiées.</p>
+<a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link group hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">chat</span>
+<span class="">Discuter sur WhatsApp</span>
+</a>
+</div>
+<!-- Service: Installation -->
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-border-subtle mb-6 text-primary">
+<span class="material-symbols-outlined service-icon text-3xl">system_update_alt</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-primary mb-3">Installation</h3>
+<p class="font-body-md text-text-secondary mb-8 flex-grow">Mise en service de nouveaux équipements, logiciels et systèmes d'exploitation professionnels.</p>
+<a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link group hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">chat</span>
+<span class="">Discuter sur WhatsApp</span>
+</a>
+</div>
+<!-- Service: Réseau -->
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full md:col-span-2 lg:col-span-1 overflow-hidden relative group">
+    <div class="absolute inset-0 z-0 opacity-20 group-hover:opacity-30 transition-opacity">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBecrmrd5xRKSQMn29taJdRovaQrn0UZFq7jmQ3erzagtIxG_-0S_H1y_6-mlSFiPsnHMVDfcSywbFNq69xKHQqz6bN4Vv7CAXc3Kc-7MFR04uorsR9-Pb3B5xtQE2Cx5MTk4sdK2By8Bwqb2Bu19ospFGdjnjPtJOLdIFhfcf7TCfAYoo4vTy3vCKp58v0fNSt7_5-ryL1cK8-8VQ08NYdU9Ib8_zbr7ZMKHaxVkyAh2jm270D_N3s" alt="Commande Internationale" class="w-full h-full object-cover">
+    </div>
+    <div class="relative z-10">
+        <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-border-subtle mb-6 text-primary">
+            <span class="material-symbols-outlined service-icon text-3xl">public</span>
+        </div>
+        <h3 class="font-headline-md text-2xl font-bold text-primary mb-3">Commande Internationale d'Équipements</h3>
+        <p class="font-body-md text-text-secondary mb-8 flex-grow">Importation sur mesure d'ordinateurs, serveurs et appareils spécifiques directement depuis l'étranger.</p>
+        <a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link group hover:text-white transition-colors" href="#">
+            <span class="material-symbols-outlined text-xl">chat</span>
+            <span class="">Discuter sur WhatsApp</span>
+        </a>
+    </div>
+</div>
+<!-- Service: Configuration PC -->
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full md:col-span-2 lg:col-span-2 relative overflow-hidden">
+<div class="absolute right-0 bottom-0 w-64 h-64 bg-surface-container-high rounded-full opacity-30 blur-[60px] pointer-events-none"></div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-border-subtle mb-6 text-primary relative z-10">
+<span class="material-symbols-outlined service-icon text-3xl">memory</span>
+</div>
+<h3 class="font-headline-md text-2xl font-bold text-primary mb-3 relative z-10">Configuration PC Sur Mesure</h3>
+<p class="font-body-md text-text-secondary mb-8 flex-grow max-w-xl relative z-10">Assemblage de stations de travail hautes performances ou de PC gaming selon vos besoins spécifiques. Optimisation thermique et esthétique soignée.</p>
+<a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link group hover:text-white transition-colors relative z-10" href="#">
+<span class="material-symbols-outlined text-xl">chat</span>
+<span class="">Demander un devis WhatsApp</span>
+</a>
+</div>
+</section><section class="mt-24 relative z-10">
+    <h2 class="font-headline-md text-3xl font-bold text-primary mb-8">Maintenance Logicielle &amp; Hardware</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter">
+        <!-- Vente d'Antivirus Premium -->
+        <div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/AP1WRLvD0vkKF_WudZgP22Wkh9FHqjSl3ZrpfY3HfPsYQECjNe0In_4jF9qttJYZ1vt67BMm8_7kfcbE42uM6T3IjfNfzGqgNvHy5MjmyOPhbZ-b0QpfFBZBf6zPNlbjbMEo81ubehRtds7G8qsWraX8XpLlhlg41jp2wBcGppbZP6RC1P77Q6J6wWg3-7hAfYrMN2QVRms2AgHneKx24WAenBEdvuk50BAspZQmPX-kRkD3lourKSHlZ1kZXA" alt="Antivirus Premium" class="w-full h-full object-cover object-center">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-headline-md text-xl font-bold text-primary mb-2">Vente d'Antivirus Premium</h3>
+                <p class="font-body-md text-text-secondary mb-6">Protection contre les menaces en temps réel pour tous vos appareils.</p>
+                <a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                    <span class="">Acheter maintenant</span>
+                </a>
+            </div>
+        </div>
+        <!-- Installation Windows & Office -->
+        <div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6yPHrC7vM8OQ7OWh_Ey1tsqAEFmN0vLw_gvYePm0vgkmEoJ98LeAyl__xDOZVd8q3o4aKhiCvEIUWw9qtm27aQYqid7ZAHfT2_dtzHxWQCCGqy6KQnRG3tV7j9__vwWURXBJdet-c9rZoXlsZNCUG5doazafWxeQnD7wtENtcQ282CJ1vEZfPOG3q-Dg6RVfisPPVPJK0hkQZFClpj_ic07lLVlYw3tKnbEGbHIx5-ps0agI_9Vfr" alt="Installation Windows &amp; Office" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-headline-md text-xl font-bold text-primary mb-2">Installation Windows &amp; Office</h3>
+                <p class="font-body-md text-text-secondary mb-6">Configuration professionnelle du système d'exploitation et de la suite bureautique.</p>
+                <a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">settings_suggest</span>
+                    <span class="">Prendre rendez-vous</span>
+                </a>
+            </div>
+        </div>
+        <!-- Bootage & Restauration Flash Disk -->
+        <div class="glass-panel rounded-xl overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8U47Wyr5lkdzf4proOGoOIE1B4LxBNeCkNVoLd61WHMFuIFL67JTL38tbxhkcxl26YRw15E-Q33qoEnhL0I0442HHGbcLXkJrx1Jvso0qqGQu6PPtMjSGQe92CQlBSgMs3UrGGn3yr16WdHcfc84UGx01JnVqHwdaUzjVipt0FmnTxjFAmTB296x4SmdaW6EEpFAxL2KT8AvSOLED3jaRNN5FM2iUE63SCLCViKZ8WiIo1CvPEBeN" alt="Bootage &amp; Restauration Flash Disk" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="font-headline-md text-xl font-bold text-primary mb-2">Bootage &amp; Restauration Flash Disk</h3>
+                <p class="font-body-md text-text-secondary mb-6">Création de supports de démarrage USB et restauration de systèmes corrompus.</p>
+                <a class="mt-auto flex items-center gap-2 text-[#25D366] font-nav-link text-nav-link hover:text-white transition-colors" href="#">
+                    <span class="material-symbols-outlined text-xl">usb</span>
+                    <span class="">En savoir plus</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full w-auto min-w-[280px] bg-surface-container/90 backdrop-blur-xl border border-secondary-container shadow-lg shadow-secondary-container/20 flex justify-center items-center p-2 z-40 animate-pulse-subtle">
+<a class="bg-secondary text-on-secondary rounded-full px-6 py-3 flex items-center gap-2 font-label-caps text-label-caps w-full justify-center hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="">Envoyer sur WhatsApp</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-section-v-desktop border-t border-border-subtle bg-surface-container-lowest mt-auto relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-md text-headline-md text-primary block mb-4">Ch Biostech</span>
+<p class="font-body-md text-body-md text-text-secondary">© 2024 Ch Biostech. Excellence en maintenance et hardware.</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-wrap gap-8 md:justify-end items-start mt-8 md:mt-0"><a class="font-body-md text-body-md text-text-secondary hover:text-primary transition-colors" href="#">Catalogue</a>
+<a class="font-body-md text-body-md text-primary" href="#">Services</a>
+<a class="font-body-md text-body-md text-text-secondary hover:text-primary transition-colors" href="#">À propos &amp; Contact</a>
+
+<span class="font-body-md text-body-md text-text-secondary">Horaires: Lun-Sam 08h-19h</span></div>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

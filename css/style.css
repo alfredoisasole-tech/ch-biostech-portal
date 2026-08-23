@@ -1,0 +1,446 @@
+/* ====================================================================
+   Ch Biostech — Shared Styles
+   Design System: "Kinshasa Tech Noir"
+   ==================================================================== */
+
+/* --- Glass Panel --- */
+.glass-panel {
+    background: rgba(19, 19, 19, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* --- Hardware / Product Cards --- */
+.hardware-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: all 0.3s ease;
+}
+
+.hardware-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+/* --- Hover Card (generic) --- */
+.hover-card {
+    transition: all 0.3s ease;
+}
+
+.hover-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: scale(1.02);
+}
+
+/* --- Service Icon --- */
+.service-icon {
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+}
+
+/* --- Splash Screen --- */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    background-color: #131313;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+/* --- 3D Laptop Splash Animation --- */
+.laptop-wrapper {
+    perspective: 1400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.laptop {
+    position: relative;
+    width: 480px;
+    height: 300px;
+    transform-style: preserve-3d;
+    transform: rotateX(18deg) rotateY(0deg);
+    animation: floatLaptop 5s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+    .laptop { width: 320px; height: 200px; }
+    .laptop-base, .laptop-lid { width: 320px !important; height: 200px !important; }
+}
+
+@keyframes floatLaptop {
+    0%, 100% { transform: rotateX(18deg) rotateY(-4deg) translateY(0); }
+    50% { transform: rotateX(14deg) rotateY(4deg) translateY(-12px); }
+}
+
+/* ---- Base (bottom half with keyboard) ---- */
+.laptop-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 480px;
+    height: 300px;
+    background: linear-gradient(175deg, #2a2a2a 0%, #1a1a1a 40%, #111 100%);
+    border-radius: 4px 4px 16px 16px;
+    transform: rotateX(80deg);
+    transform-origin: bottom center;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(65, 229, 117, 0.04),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+/* Keyboard area */
+.keyboard-area {
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    bottom: 85px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+}
+
+/* Each keyboard row */
+.key-row {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Individual key */
+.key {
+    flex: 1;
+    background: linear-gradient(180deg, #222 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    min-width: 0;
+    box-shadow:
+        0 1px 2px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    position: relative;
+}
+
+.key::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 25%;
+    width: 50%;
+    height: 30%;
+    background: rgba(255,255,255,0.03);
+    border-radius: 1px;
+}
+
+/* Space bar */
+.key-space {
+    flex: 5;
+    border-radius: 3px;
+}
+
+/* Small function keys */
+.key-small {
+    flex: 0.7;
+}
+
+/* Power button */
+.power-btn {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    animation: powerBlink 3s ease-in-out infinite;
+    animation-delay: 2.5s;
+}
+
+@keyframes powerBlink {
+    0%, 100% { box-shadow: 0 0 3px rgba(65, 229, 117, 0.3); }
+    50% { box-shadow: 0 0 8px rgba(65, 229, 117, 0.7), inset 0 0 3px rgba(65, 229, 117, 0.5); }
+}
+
+/* Trackpad */
+.trackpad {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 55px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.1));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+}
+
+/* Subtle speaker grilles on either side of keyboard */
+.speaker-grille {
+    position: absolute;
+    top: 22px;
+    width: 14px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+}
+
+.speaker-grille.left { left: 6px; }
+.speaker-grille.right { right: 6px; }
+
+.speaker-dot {
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 1px;
+}
+
+/* ---- Hinge strip ---- */
+.hinge {
+    position: absolute;
+    bottom: -3px;
+    left: 20px;
+    right: 20px;
+    height: 6px;
+    background: linear-gradient(180deg, #252525, #1a1a1a);
+    border-radius: 0 0 2px 2px;
+    border: 1px solid rgba(255,255,255,0.04);
+    z-index: 5;
+}
+
+/* ---- Lid (screen half) ---- */
+.laptop-lid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 480px;
+    height: 300px;
+    background: linear-gradient(175deg, #222 0%, #181818 100%);
+    border-radius: 12px 12px 0 0;
+    transform-origin: bottom center;
+    transform: rotateX(-90deg);
+    transform-style: preserve-3d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+    animation: openLid 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes openLid {
+    0%   { transform: rotateX(-90deg); }
+    100% { transform: rotateX(-12deg); }
+}
+
+/* Webcam notch */
+.webcam-notch {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0a0a0a;
+    border: 1px solid rgba(255,255,255,0.06);
+    z-index: 10;
+}
+
+.webcam-notch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(65, 229, 117, 0.15);
+}
+
+/* Screen bezel and container */
+.laptop-screen {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    background: #020202;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.95);
+    animation: screenGlow 1.6s ease-in-out forwards;
+    animation-delay: 1.8s;
+    opacity: 0;
+}
+
+@keyframes screenGlow {
+    from {
+        opacity: 0;
+        background: #020202;
+    }
+    to {
+        opacity: 1;
+        background: linear-gradient(160deg, #060d08 0%, #020502 50%, #030303 100%);
+        box-shadow:
+            0 0 40px rgba(65, 229, 117, 0.12),
+            inset 0 0 20px rgba(65, 229, 117, 0.04);
+        border-color: rgba(65, 229, 117, 0.15);
+    }
+}
+
+/* Logo on lid back (visible during opening) */
+.lid-logo {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%) rotateX(180deg);
+    width: 30px;
+    height: 30px;
+    opacity: 0.08;
+    backface-visibility: visible;
+}
+
+/* ---- Page Section Reveal Animation (index.html splash only) ---- */
+.page-section {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page-section.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Nav reveal (index.html splash only) */
+nav.page-nav-hidden {
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+nav.page-nav-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer page-section reveal */
+footer.page-section {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+footer.page-section.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- Scroll Reveal (all pages, IntersectionObserver) ---- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- Ambient Glow (Hero) --- */
+.ambient-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(65, 229, 117, 0.05) 0%, transparent 70%);
+}
+
+/* --- Map Filter --- */
+.map-filter {
+    filter: grayscale(100%) invert(92%) contrast(83%);
+}
+
+/* --- Filter Buttons --- */
+.filter-btn.active {
+    background-color: #ffffff;
+    color: #2f3131;
+    border-color: #ffffff;
+}
+
+/* --- Pop Animation (catalogue selection) --- */
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.animate-pop {
+    animation: pop 0.3s ease-in-out;
+}
+
+/* --- Mobile Menu --- */
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.mobile-menu.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+/* --- Page Transition --- */
+body {
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #131313;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* --- Selection --- */
+::selection {
+    background-color: #41e575;
+    color: #003915;
+}

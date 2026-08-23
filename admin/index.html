@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Ch Biostech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body class="bg-[#0a0e14] text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="glass-header sticky top-0 z-40 px-4 md:px-8 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="/" target="_blank" title="Voir le site vitrine" class="flex items-center gap-3">
+        <img src="/img/logo.svg" alt="Ch Biostech" class="h-8 w-auto">
+        <span class="text-xs uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Administration</span>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center gap-2 text-sm text-slate-400">
+        <span class="material-symbols-outlined text-base text-emerald-400">account_circle</span>
+        <span id="user-display" class="font-mono text-xs text-slate-300">admin@chbiostech.cd</span>
+      </div>
+      <a href="/" target="_blank" class="btn-secondary text-xs py-2 px-3 flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">open_in_new</span>
+        <span class="hidden sm:inline">Site Vitrine</span>
+      </a>
+      <button id="logout-btn" class="btn-danger text-xs py-2 px-3 flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">logout</span>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-8 space-y-8">
+
+    <!-- KPI Summary Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="admin-card p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <span class="material-symbols-outlined text-2xl">inventory_2</span>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-medium">Total Produits</p>
+          <h3 id="stat-total-products" class="text-2xl font-bold text-slate-100">--</h3>
+        </div>
+      </div>
+
+      <div class="admin-card p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+          <span class="material-symbols-outlined text-2xl">check_circle</span>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-medium">Produits Actifs</p>
+          <h3 id="stat-active-products" class="text-2xl font-bold text-slate-100">--</h3>
+        </div>
+      </div>
+
+      <div class="admin-card p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <span class="material-symbols-outlined text-2xl">category</span>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-medium">Catégories</p>
+          <h3 id="stat-categories" class="text-2xl font-bold text-slate-100">--</h3>
+        </div>
+      </div>
+
+      <div class="admin-card p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <span class="material-symbols-outlined text-2xl">cloud_done</span>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 font-medium">Stockage Images</p>
+          <h3 class="text-sm font-semibold text-slate-200 mt-1">Supabase</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Bar Navigation -->
+    <div class="flex items-center gap-2 border-b border-white/10 pb-0 overflow-x-auto">
+      <button class="admin-tab active flex items-center gap-2" data-tab="products">
+        <span class="material-symbols-outlined text-lg">inventory_2</span>
+        <span>Gestion des Produits</span>
+      </button>
+      <button class="admin-tab flex items-center gap-2" data-tab="categories">
+        <span class="material-symbols-outlined text-lg">category</span>
+        <span>Catégories</span>
+      </button>
+      <button class="admin-tab flex items-center gap-2" data-tab="settings">
+        <span class="material-symbols-outlined text-lg">tune</span>
+        <span>Textes du Catalogue</span>
+      </button>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: PRODUCTS -->
+    <!-- ================================================================= -->
+    <section id="tab-products" class="tab-content space-y-6">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-grow max-w-md">
+          <div class="relative w-full">
+            <input type="text" id="search-product" placeholder="Rechercher un produit..." class="input-field pl-10 text-sm">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-500 text-lg">search</span>
+          </div>
+          <select id="filter-category" class="input-field text-sm w-44">
+            <option value="">Toutes catégories</option>
+          </select>
+        </div>
+
+        <button id="btn-add-product" class="btn-primary">
+          <span class="material-symbols-outlined text-lg">add</span>
+          <span>Nouveau Produit</span>
+        </button>
+      </div>
+
+      <!-- Products Table / List -->
+      <div class="admin-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-900/60 text-slate-400 text-xs uppercase tracking-wider border-b border-white/5">
+              <tr>
+                <th class="p-4">Visuel</th>
+                <th class="p-4">Nom du produit</th>
+                <th class="p-4">Catégorie</th>
+                <th class="p-4 text-center">Ordre</th>
+                <th class="p-4 text-center">Statut</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body" class="divide-y divide-white/5">
+              <tr>
+                <td colspan="6" class="p-8 text-center text-slate-500">Chargement des produits...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: CATEGORIES -->
+    <!-- ================================================================= -->
+    <section id="tab-categories" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- New Category Form -->
+        <div class="admin-card p-6 h-fit space-y-4">
+          <h3 class="text-base font-semibold text-slate-200 flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-400">add_circle</span>
+            Ajouter une catégorie
+          </h3>
+
+          <form id="category-form" class="space-y-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Nom de la catégorie *</label>
+              <input type="text" id="category-name" required placeholder="ex: Accessoires, Serveurs..." class="input-field text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Ordre de tri (0 = premier)</label>
+              <input type="number" id="category-sort" value="0" min="0" class="input-field text-sm">
+            </div>
+
+            <button type="submit" class="btn-primary w-full justify-center">
+              <span>Créer la catégorie</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Categories Table -->
+        <div class="lg:col-span-2 admin-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-900/60 text-slate-400 text-xs uppercase tracking-wider border-b border-white/5">
+                <tr>
+                  <th class="p-4">Nom</th>
+                  <th class="p-4 text-center">Produits</th>
+                  <th class="p-4 text-center">Ordre</th>
+                  <th class="p-4 text-center">Statut</th>
+                  <th class="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-table-body" class="divide-y divide-white/5">
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-slate-500">Chargement des catégories...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: SETTINGS -->
+    <!-- ================================================================= -->
+    <section id="tab-settings" class="tab-content hidden space-y-6 max-w-2xl">
+      <div class="admin-card p-6 space-y-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-100">Paramètres du Catalogue</h3>
+          <p class="text-xs text-slate-400 mt-1">Personnalisez les titres et textes d'introduction visibles sur la page catalogue publique.</p>
+        </div>
+
+        <form id="settings-form" class="space-y-5">
+          <div>
+            <label for="setting-title" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Titre du catalogue</label>
+            <input type="text" id="setting-title" name="catalog_title" class="input-field text-sm" placeholder="Notre Catalogue">
+          </div>
+
+          <div>
+            <label for="setting-subtitle" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Sous-titre</label>
+            <input type="text" id="setting-subtitle" name="catalog_subtitle" class="input-field text-sm" placeholder="Découvrez notre sélection...">
+          </div>
+
+          <div>
+            <label for="setting-intro" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Texte d'introduction</label>
+            <textarea id="setting-intro" name="catalog_intro" rows="4" class="input-field text-sm" placeholder="Ch Biostech vous propose une gamme complète..."></textarea>
+          </div>
+
+          <button type="submit" id="save-settings-btn" class="btn-primary">
+            <span class="material-symbols-outlined text-lg">save</span>
+            <span>Enregistrer les modifications</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: CREATE / EDIT PRODUCT -->
+  <!-- ================================================================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="admin-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-100">Nouveau Produit</h3>
+        <button id="modal-close" class="text-slate-400 hover:text-slate-200 p-1">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="product-form" class="space-y-4" enctype="multipart/form-data">
+        <input type="hidden" id="product-id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Nom du produit *</label>
+          <input type="text" id="product-name" required placeholder="ex: HP EliteBook 840 G8" class="input-field text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Catégorie *</label>
+          <select id="product-category" required class="input-field text-sm">
+            <option value="">Sélectionner une catégorie</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Description</label>
+          <textarea id="product-desc" rows="3" placeholder="Caractéristiques techniques, état, points forts..." class="input-field text-sm"></textarea>
+        </div>
+
+        <!-- Image Upload Section -->
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Visuel du produit</label>
+          
+          <div class="flex items-center gap-3">
+            <label class="cursor-pointer btn-secondary text-xs py-2 px-3 inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base text-emerald-400">cloud_upload</span>
+              <span>Choisir un fichier</span>
+              <input type="file" id="product-file" accept="image/*" class="hidden">
+            </label>
+            <span id="file-name-display" class="text-xs text-slate-400 truncate max-w-[200px]">Aucun fichier sélectionné</span>
+          </div>
+
+          <div class="pt-1">
+            <span class="text-[11px] text-slate-500 block mb-1">Ou saisir une URL directe d'image :</span>
+            <input type="text" id="product-image-url" placeholder="https://... ou /img/..." class="input-field text-xs">
+          </div>
+
+          <div id="image-preview-container" class="hidden mt-2 p-2 rounded-lg bg-slate-950/60 border border-white/5 flex items-center gap-3">
+            <img id="image-preview" src="" alt="Aperçu" class="w-16 h-16 object-cover rounded border border-white/10">
+            <span class="text-xs text-slate-400">Aperçu du visuel</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Ordre de tri</label>
+            <input type="number" id="product-sort" value="0" min="0" class="input-field text-sm">
+          </div>
+
+          <div class="flex items-center gap-3 pt-6">
+            <input type="checkbox" id="product-active" checked class="w-4 h-4 rounded text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 bg-slate-900 border-white/20">
+            <label for="product-active" class="text-sm text-slate-300 select-none">Produit Actif</label>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+          <button type="button" id="modal-cancel" class="btn-secondary text-sm">Annuler</button>
+          <button type="submit" id="product-save-btn" class="btn-primary text-sm">
+            <span>Enregistrer</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

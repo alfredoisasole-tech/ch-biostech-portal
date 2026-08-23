@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Ch Biostech - Tout votre univers informatique</title>
+    <meta name="description" content="Ch Biostech — Vente de matériel informatique haut de gamme et services de maintenance experts à Kinshasa, RDC.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container": "#201f1f",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-highest": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-bright": "#3a3939",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "surface-tint": "#c6c6c7",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-background": "#e5e2e1",
+                        "background": "#131313",
+                        "primary": "#ffffff",
+                        "on-primary": "#2f3131",
+                        "primary-container": "#e2e2e2",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "inverse-primary": "#5d5f5f",
+                        "secondary": "#41e575",
+                        "on-secondary": "#003915",
+                        "secondary-container": "#06c85d",
+                        "on-secondary-container": "#004d1f",
+                        "tertiary": "#ffffff",
+                        "on-tertiary": "#342f2d",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "outline": "#8e9192",
+                        "outline-variant": "#444748",
+                        "border-subtle": "rgba(255, 255, 255, 0.14)",
+                        "border-strong": "rgba(255, 255, 255, 0.24)",
+                        "text-secondary": "#A3A3A3",
+                        "text-tertiary": "#666666"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "section-v-desktop": "128px",
+                        "container-max": "1400px",
+                        "gutter": "24px",
+                        "section-v-mobile": "80px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Manrope"], "nav-link": ["Manrope"],
+                        "headline-md": ["Manrope"], "hero-display-mobile": ["Manrope"],
+                        "label-caps": ["Inter"], "body-md": ["Manrope"],
+                        "hero-display": ["Manrope"], "headline-lg": ["Manrope"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.7", fontWeight: "400" }],
+                        "nav-link": ["14px", { lineHeight: "1", fontWeight: "500" }],
+                        "headline-md": ["30px", { lineHeight: "1.3", fontWeight: "700" }],
+                        "hero-display-mobile": ["42px", { lineHeight: "1.1", fontWeight: "800" }],
+                        "label-caps": ["12px", { lineHeight: "1", letterSpacing: "0.12em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "hero-display": ["80px", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["52px", { lineHeight: "1.2", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden" style="overflow: auto;">
+
+<!-- Splash Screen Animation -->
+<div class="splash-screen" id="splash">
+    <div class="laptop-wrapper">
+        <div class="laptop">
+            <!-- Screen (Lid) -->
+            <div class="laptop-lid">
+                <div class="webcam-notch"></div>
+                <div class="laptop-screen">
+                    <div class="screen-content flex flex-col items-center justify-center h-full p-4">
+                        <!-- Logo inside screen -->
+                        <div class="logo-container opacity-0 transition-opacity duration-700 mb-3">
+                            <img src="img/logo.svg" alt="Chbiostech Logo" class="h-12 w-auto object-contain">
+                        </div>
+                        <!-- Terminal typing text -->
+                        <div class="text-secondary font-mono text-base md:text-lg h-7 flex items-center justify-center" id="laptop-text"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hinge strip -->
+            <div class="hinge"></div>
+            <!-- Keyboard Base -->
+            <div class="laptop-base">
+                <!-- Power button LED -->
+                <div class="power-btn"></div>
+                <!-- Speaker grilles -->
+                <div class="speaker-grille left">
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                </div>
+                <div class="speaker-grille right">
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                    <div class="speaker-dot"></div><div class="speaker-dot"></div><div class="speaker-dot"></div>
+                </div>
+                <!-- Keyboard with individual keys -->
+                <div class="keyboard-area">
+                    <!-- Row 1: Function keys (14 small keys) -->
+                    <div class="key-row">
+                        <div class="key key-small"></div><div class="key key-small"></div><div class="key key-small"></div>
+                        <div class="key key-small"></div><div class="key key-small"></div><div class="key key-small"></div>
+                        <div class="key key-small"></div><div class="key key-small"></div><div class="key key-small"></div>
+                        <div class="key key-small"></div><div class="key key-small"></div><div class="key key-small"></div>
+                        <div class="key key-small"></div><div class="key key-small"></div>
+                    </div>
+                    <!-- Row 2: Number row (14 keys) -->
+                    <div class="key-row">
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key" style="flex:1.5"></div>
+                    </div>
+                    <!-- Row 3: QWERTY row (13 keys + tab) -->
+                    <div class="key-row">
+                        <div class="key" style="flex:1.3"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key" style="flex:1.2"></div>
+                    </div>
+                    <!-- Row 4: Home row (12 keys + caps + enter) -->
+                    <div class="key-row">
+                        <div class="key" style="flex:1.6"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key" style="flex:1.9"></div>
+                    </div>
+                    <!-- Row 5: Bottom letter row (11 keys + shifts) -->
+                    <div class="key-row">
+                        <div class="key" style="flex:2.1"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key"></div><div class="key"></div><div class="key"></div>
+                        <div class="key" style="flex:2.1"></div>
+                    </div>
+                    <!-- Row 6: Space bar row -->
+                    <div class="key-row">
+                        <div class="key" style="flex:1.2"></div><div class="key" style="flex:1.2"></div><div class="key" style="flex:1.2"></div>
+                        <div class="key key-space"></div>
+                        <div class="key" style="flex:1.2"></div><div class="key" style="flex:1.2"></div>
+                        <div class="key key-small"></div><div class="key key-small"></div><div class="key key-small"></div>
+                    </div>
+                </div>
+                <!-- Trackpad -->
+                <div class="trackpad"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/82 backdrop-blur-lg border-b border-border-subtle page-nav-hidden" id="main-nav">
+    <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <a class="flex items-center gap-3" href="index.html">
+            <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a class="font-nav-link text-nav-link transition-opacity duration-300" href="index.html" data-nav-page="index.html">Accueil</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300" href="catalogue.html" data-nav-page="catalogue.html">Catalogue</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300" href="services.html" data-nav-page="services.html">Services</a>
+            <a class="font-nav-link text-nav-link transition-opacity duration-300" href="contact.html" data-nav-page="contact.html">À propos &amp; Contact</a>
+        </div>
+        <a class="hidden md:flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-[10px] font-nav-link text-nav-link hover:opacity-90 transition-opacity" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech, je souhaite des informations.">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+            WhatsApp
+        </a>
+        <button class="md:hidden text-primary" id="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="md:hidden mobile-menu bg-surface border-t border-border-subtle" id="mobile-menu">
+        <div class="flex flex-col px-margin-mobile py-6 gap-4">
+            <a class="font-nav-link text-nav-link text-primary py-2" href="index.html" data-nav-page="index.html">Accueil</a>
+            <a class="font-nav-link text-nav-link text-on-surface-variant py-2" href="catalogue.html" data-nav-page="catalogue.html">Catalogue</a>
+            <a class="font-nav-link text-nav-link text-on-surface-variant py-2" href="services.html" data-nav-page="services.html">Services</a>
+            <a class="font-nav-link text-nav-link text-on-surface-variant py-2" href="contact.html" data-nav-page="contact.html">À propos &amp; Contact</a>
+            <a class="bg-[#25D366] text-white px-5 py-3 rounded-[10px] font-nav-link text-nav-link text-center mt-2" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech, je souhaite des informations.">
+                <span class="material-symbols-outlined align-middle mr-1" style="font-variation-settings: 'FILL' 1;">chat</span>
+                WhatsApp
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="pt-20">
+    <!-- Hero Section -->
+    <section class="page-section relative min-h-[90vh] flex items-center justify-center ambient-glow px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop overflow-hidden" data-reveal-delay="0">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-surface/80 z-10"></div>
+            <img class="w-full h-full object-cover" alt="Matériel informatique haut de gamme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxr1COFAVgGiCae6dCgSTJT83jaus_kzrSVz40aZ-mNfVwObqYxRt--FdBSDlHgmjpaAY4fIYTVAVdHdSXoiPvVk-gkRtvaLt89jVA2A8GxQmx_0hCw9Hc-XNXT_TdVY3r5XxhnocNSHEaNFEg7fSZfnFxmYigCdSgklYRtFfYL4trqEY2rn7HQ8URU5SoV9MIfIHW0NPcGuellqmIsnR8RcB9jkoUnhmeaLmx-xeDXIjx8D_zfM05">
+        </div>
+        <div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-8 flex flex-col gap-6">
+                <h1 class="font-hero-display-mobile text-hero-display-mobile md:font-hero-display md:text-hero-display text-primary max-w-4xl">
+                    Tout votre univers informatique, <span class="text-surface-tint">au même endroit.</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Vente de matériel haut de gamme et services de maintenance experts. Conçu pour les professionnels exigeants et les passionnés de technologie.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-4">
+                    <a class="bg-[#F5F5F5] text-black px-8 py-4 rounded-[10px] font-nav-link text-nav-link hover:bg-white transition-colors" href="catalogue.html">
+                        Explorer le catalogue
+                    </a>
+                    <a class="border border-border-subtle text-primary px-8 py-4 rounded-[10px] font-nav-link text-nav-link hover:bg-surface-container transition-colors flex items-center gap-2" href="#" data-whatsapp data-whatsapp-message="Bonjour, je souhaite des informations sur vos produits.">
+                        <span class="material-symbols-outlined">chat</span>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Univers Section -->
+    <section class="page-section px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface-container-lowest border-y border-border-subtle" data-reveal-delay="200">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row gap-16 items-center justify-between">
+            <div class="md:w-1/2">
+                <h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-primary mb-6">Bien plus que ce que vous voyez en ligne.</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                    Notre boutique physique abrite un inventaire vaste et méticuleusement sélectionné. Si vous ne le trouvez pas ici, notre équipe de spécialistes l'a probablement en stock ou peut le sourcer pour vous avec une précision d'orfèvre.
+                </p>
+                <a class="inline-flex items-center gap-2 text-primary border-b border-primary pb-1 hover:text-surface-tint transition-colors" href="contact.html">
+                    Visiter notre boutique <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="md:w-1/2 w-full aspect-video glass-panel rounded-xl overflow-hidden relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-surface to-transparent z-10"></div>
+                <img class="w-full h-full object-cover" alt="Intérieur de la boutique Ch Biostech" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzAP3JdGnQ7sh2ro4vNX1NESHAJnImr2zq0kWZmzhcvUEuTzDOB1f2cavi9mnQ9kDLEU3Iw-zVl2g8rkTccGCAqYIl9RwU3YYUrvowxBbhud3Pyki1-u3U2cz1MoYlo3w9XoWf2e3FGykjJF8G0r1ELTttqujArSQ2I1A-BOLK1YiksVvmMHmYs-AoMPVAdZinlrdZCKpbTZ8YJWtmUeSuG5epS1EDPjyQCEwvzZN1oP51jdjyeWzb">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="page-section px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface" id="services" data-reveal-delay="400">
+        <div class="max-w-container-max mx-auto">
+            <h2 class="font-headline-md text-headline-md text-primary mb-12">Nos domaines d'expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="catalogue.html?filter=Ordinateurs" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+                        <span class="material-symbols-outlined">laptop_mac</span>
+                    </div>
+                    <h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Ordinateurs</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Stations de travail, portables pro et configurations sur mesure.</p>
+                </a>
+                <a href="catalogue.html?filter=Composants" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+                        <span class="material-symbols-outlined">memory</span>
+                    </div>
+                    <h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Composants</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Processeurs, cartes graphiques, stockage et refroidissement de pointe.</p>
+                </a>
+                <a href="catalogue.html?filter=Périphériques" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+                        <span class="material-symbols-outlined">keyboard</span>
+                    </div>
+                    <h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Périphériques</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Écrans haute fidélité, claviers mécaniques et accessoires ergonomiques.</p>
+                </a>
+                <a href="catalogue.html?filter=Gaming" class="hardware-card p-8 rounded-xl flex flex-col gap-4 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+                        <span class="material-symbols-outlined">sports_esports</span>
+                    </div>
+                    <h3 class="font-body-lg text-body-lg text-primary font-bold mt-4">Gaming</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Équipement hautes performances pour une immersion totale.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="page-section px-margin-mobile md:px-margin-desktop py-section-v-mobile md:py-section-v-desktop bg-surface-container-lowest" id="catalogue" data-reveal-delay="600">
+        <div class="max-w-container-max mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="font-headline-md text-headline-md text-primary">Sélection de la semaine</h2>
+                <a class="hidden md:inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="catalogue.html">
+                    Voir tout <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="featured-products-grid">
+                <!-- Product 1 -->
+                <div class="hardware-card rounded-xl overflow-hidden group flex flex-col">
+                    <div class="aspect-square bg-surface-container relative overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByF8dvgIm1chBzLt3Zl4UFb_vMOvAql4OpTO2hUCoeZSIOivyuhuSQQ7ApWiSqx7DM36tIMsFFJNIijAMabGTq_4Jr62hWkf7FVKdSCuDaUq6aw4jBBZeR1-e6MwIJbEQraXW5zf_n3U_rw464oxAaU1546MzXTMTSqi1MCy34k7FwBYRsc3k6G1xeTYPhCTsQwmidRoTL9ORAffjPb0trVNekv20YA2Tc1pwVQAZVw3wiDeOwR7cQ" alt="HP EliteBook 840">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-body-md text-body-md text-primary font-bold mb-2">HP EliteBook 840</h3>
+                        <p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">Performance et élégance pour les professionnels exigeants.</p>
+                        <a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="#" data-whatsapp data-whatsapp-message="Bonjour, je suis intéressé par le HP EliteBook 840. Pouvez-vous me donner plus d'informations ?">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- BottomNavBar / FAB for Mobile -->
+<div class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full w-auto min-w-[280px] shadow-lg shadow-secondary-container/20 flex justify-center items-center p-2 z-40 border border-secondary-container">
+    <a class="bg-secondary text-on-secondary rounded-full px-6 py-3 flex items-center gap-2 hover:scale-105 transition-transform w-full justify-center" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech !">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+        <span class="font-label-caps text-label-caps uppercase">Envoyer sur WhatsApp</span>
+    </a>
+</div>
+
+<!-- Floating Action Button Desktop -->
+<a class="hidden md:flex fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:scale-110 transition-transform z-40 items-center justify-center" href="#" data-whatsapp data-whatsapp-message="Bonjour Ch Biostech !">
+    <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+
+<!-- Footer -->
+<footer class="page-section bg-surface-container-lowest w-full py-section-v-desktop border-t border-border-subtle" id="contact" data-reveal-delay="800">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="col-span-1 md:col-span-2">
+            <a href="index.html" class="mb-4 block">
+                <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+            </a>
+            <p class="font-body-md text-text-secondary max-w-md">
+                Excellence en maintenance et vente de matériel informatique. Votre partenaire technologique de confiance.
+            </p>
+            <div class="mt-8 font-body-md text-body-md text-text-secondary">
+                © 2024 Ch Biostech. Excellence en maintenance et hardware.
+            </div>
+        </div>
+        <div>
+            <h4 class="font-body-lg text-body-lg text-primary mb-4 font-bold">Navigation</h4>
+            <ul class="flex flex-col gap-3 font-body-md text-body-md">
+                <li><a class="text-text-secondary hover:text-primary transition-colors" href="index.html" data-footer-page="index.html">Accueil</a></li>
+                <li><a class="text-text-secondary hover:text-primary transition-colors" href="catalogue.html" data-footer-page="catalogue.html">Catalogue</a></li>
+                <li><a class="text-text-secondary hover:text-primary transition-colors" href="services.html" data-footer-page="services.html">Services</a></li>
+                <li><a class="text-text-secondary hover:text-primary transition-colors" href="contact.html" data-footer-page="contact.html">À propos &amp; Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-body-lg text-body-lg text-primary mb-4 font-bold">Informations</h4>
+            <ul class="flex flex-col gap-3 font-body-md text-body-md">
+                <li class="text-text-secondary flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[20px]">schedule</span>
+                    Horaires: Lun-Sam 08h-17h
+                </li>
+                <li class="text-text-secondary flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[20px]">location_on</span>
+                    Galerie Léon Hôtel 2, Local 1, N° 218, Avenue Colonel Ebeya, Kinshasa Gombe
+                </li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script src="js/shared.js"></script>
+<script>
+    // Splash Screen 3D Laptop Animation + Page Reveal Logic
+    document.addEventListener('DOMContentLoaded', () => {
+        const splash = document.getElementById('splash');
+        const textElement = document.getElementById('laptop-text');
+        const logoContainer = document.querySelector('.logo-container');
+        const nav = document.getElementById('main-nav');
+        const sections = document.querySelectorAll('.page-section');
+        
+        // Prevent scroll during splash screen
+        document.body.style.overflow = 'hidden';
+
+        const greetings = ["Mbote...", "Jambo...", "Moyo...", "Bonjour !"];
+        let wordIndex = 0;
+
+        // Function to type a word character by character
+        function typeWord(word, callback) {
+            let charIndex = 0;
+            textElement.textContent = '';
+            
+            // Blinking cursor
+            const cursor = document.createElement('span');
+            cursor.className = 'inline-block w-2 h-5 bg-secondary ml-1 animate-pulse';
+            textElement.appendChild(cursor);
+
+            const interval = setInterval(() => {
+                if (charIndex < word.length) {
+                    cursor.insertAdjacentText('beforebegin', word[charIndex]);
+                    charIndex++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(callback, 500);
+                }
+            }, 70);
+        }
+
+        // Cycle through greetings, then trigger page reveal
+        function showNextGreeting() {
+            if (wordIndex < greetings.length) {
+                typeWord(greetings[wordIndex], () => {
+                    wordIndex++;
+                    showNextGreeting();
+                });
+            } else {
+                // Show logo inside laptop screen
+                if (logoContainer) {
+                    logoContainer.classList.remove('opacity-0');
+                    logoContainer.classList.add('opacity-100');
+                }
+                
+                // Fade out splash and start page reconstruction
+                setTimeout(() => {
+                    splash.classList.add('fade-out');
+                    document.body.style.overflow = 'auto';
+                    
+                    // Trigger staggered page reveal after splash fades
+                    setTimeout(revealPage, 600);
+                }, 1000);
+            }
+        }
+
+        // Staggered page reveal — reconstructs the page section by section
+        function revealPage() {
+            // First: nav slides down
+            if (nav) {
+                nav.classList.add('page-nav-revealed');
+            }
+
+            // Then: each section fades in with its delay
+            sections.forEach((section) => {
+                const delay = parseInt(section.getAttribute('data-reveal-delay') || '0', 10);
+                setTimeout(() => {
+                    section.classList.add('revealed');
+                }, 150 + delay);
+            });
+
+            // After initial reveal, set up scroll-based observer for re-entry
+            setTimeout(setupScrollObserver, 1500);
+        }
+
+        // Scroll observer: re-reveals sections on scroll back into view,
+        // and hides them when scrolled out
+        function setupScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    } else {
+                        entry.target.classList.remove('revealed');
+                    }
+                });
+            }, {
+                threshold: 0,
+                rootMargin: '0px'
+            });
+
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // Load Dynamic Featured Products from API
+        async function loadFeaturedProducts() {
+            const grid = document.getElementById('featured-products-grid');
+            if (!grid) return;
+            try {
+                const res = await fetch('/api/products');
+                if (!res.ok) return;
+                const products = await res.json();
+                if (products.length === 0) return;
+
+                const top4 = products.slice(0, 4);
+                grid.innerHTML = top4.map(p => `
+                    <div class="hardware-card rounded-xl overflow-hidden group flex flex-col">
+                        <div class="aspect-square bg-surface-container relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                                 src="${p.imageUrl || 'img/desktop.png'}" 
+                                 alt="${p.name}"
+                                 onerror="this.src='img/desktop.png'">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="font-body-md text-body-md text-primary font-bold mb-2">${p.name}</h3>
+                            <p class="font-body-md text-body-md text-text-secondary text-sm mb-6 flex-grow">${p.description || ''}</p>
+                            <a class="w-full text-center border border-border-subtle text-primary py-3 rounded-[10px] hover:bg-surface-container transition-colors text-sm font-medium" href="#" data-whatsapp data-whatsapp-message="Bonjour, je suis intéressé par le ${p.name}. Pouvez-vous me donner plus d'informations ?">En savoir plus</a>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.warn('Using static featured products fallback:', e);
+            }
+        }
+        loadFeaturedProducts();
+
+        // Start typing after the laptop screen lights up (~2s)
+        setTimeout(() => {
+            showNextGreeting();
+        }, 2200);
+    });
+</script>
+</body>
+</html>
