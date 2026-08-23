@@ -344,10 +344,11 @@ app.get('/nkolo-mboka/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin', 'login.html'));
 });
 
-// ====================================================================
-//  START
-// ====================================================================
-app.listen(PORT, () => {
-  console.log(`🚀 Ch Biostech server running at http://localhost:${PORT}`);
-  console.log(`🔧 Admin panel: http://localhost:${PORT}/nkolo-mboka`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Ch Biostech server running at http://localhost:${PORT}`);
+    console.log(`🔧 Admin panel: http://localhost:${PORT}/nkolo-mboka`);
+  });
+}
+
+module.exports = app;
