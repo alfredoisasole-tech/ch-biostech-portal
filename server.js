@@ -14,10 +14,20 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // --- Supabase Storage Client ---
-const supabase = createClient(
-  process.env.SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_KEY || ''
-);
+let supabase = null;
+const hasSupabaseConf = process.env.SUPABASE_URL && 
+                        !process.env.SUPABASE_URL.includes('votre-projet') && 
+                        process.env.SUPABASE_URL.startsWith('http') &&
+                        process.env.SUPABASE_SERVICE_KEY && 
+                        !process.env.SUPABASE_SERVICE_KEY.includes('votre-service-role-key');
+
+if (hasSupabaseConf) {
+  try {
+    supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
+  } catch (err) {
+    console.error('Failed to initialize Supabase client:', err.message);
+  }
+}
 const BUCKET = process.env.SUPABASE_BUCKET || 'product-images';
 
 // --- Multer (in-memory for Supabase upload) ---
@@ -61,13 +71,7 @@ async function uploadFile(file) {
   const ext = path.extname(file.originalname);
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`;
 
-  // Check if Supabase credentials are configured (and not placeholders)
-  const hasSupabase = process.env.SUPABASE_URL && 
-                      !process.env.SUPABASE_URL.includes('votre-projet') && 
-                      process.env.SUPABASE_SERVICE_KEY && 
-                      !process.env.SUPABASE_SERVICE_KEY.includes('votre-service-role-key');
-
-  if (hasSupabase) {
+  if (supabase) {
     try {
       const { data, error } = await supabase.storage
         .from(BUCKET)
