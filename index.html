@@ -93,7 +93,7 @@
                     <div class="screen-content flex flex-col items-center justify-center h-full p-4">
                         <!-- Logo inside screen -->
                         <div class="logo-container opacity-0 transition-opacity duration-700 mb-3">
-                            <img src="img/logo.svg" alt="Chbiostech Logo" class="h-12 w-auto object-contain">
+                            <img src="img/logo.svg" alt="Chbiostech Logo" class="h-16 w-auto object-contain">
                         </div>
                         <!-- Terminal typing text -->
                         <div class="text-secondary font-mono text-base md:text-lg h-7 flex items-center justify-center" id="laptop-text"></div>
@@ -176,7 +176,7 @@
 <nav class="fixed top-0 w-full z-50 bg-surface/82 backdrop-blur-lg border-b border-border-subtle page-nav-hidden" id="main-nav">
     <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <a class="flex items-center gap-3" href="index.html">
-            <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+            <img src="img/logo.svg" alt="Chbiostech" class="h-12 w-auto object-contain">
         </a>
         <div class="hidden md:flex items-center gap-8">
             <a class="font-nav-link text-nav-link transition-opacity duration-300" href="index.html" data-nav-page="index.html">Accueil</a>
@@ -335,7 +335,7 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div class="col-span-1 md:col-span-2">
             <a href="index.html" class="mb-4 block">
-                <img src="img/logo.svg" alt="Chbiostech" class="h-10 w-auto object-contain">
+                <img src="img/logo.svg" alt="Chbiostech" class="h-12 w-auto object-contain">
             </a>
             <p class="font-body-md text-text-secondary max-w-md">
                 Excellence en maintenance et vente de matériel informatique. Votre partenaire technologique de confiance.
@@ -379,58 +379,6 @@
         const nav = document.getElementById('main-nav');
         const sections = document.querySelectorAll('.page-section');
         
-        // Prevent scroll during splash screen
-        document.body.style.overflow = 'hidden';
-
-        const greetings = ["Mbote...", "Jambo...", "Moyo...", "Bonjour !"];
-        let wordIndex = 0;
-
-        // Function to type a word character by character
-        function typeWord(word, callback) {
-            let charIndex = 0;
-            textElement.textContent = '';
-            
-            // Blinking cursor
-            const cursor = document.createElement('span');
-            cursor.className = 'inline-block w-2 h-5 bg-secondary ml-1 animate-pulse';
-            textElement.appendChild(cursor);
-
-            const interval = setInterval(() => {
-                if (charIndex < word.length) {
-                    cursor.insertAdjacentText('beforebegin', word[charIndex]);
-                    charIndex++;
-                } else {
-                    clearInterval(interval);
-                    setTimeout(callback, 500);
-                }
-            }, 70);
-        }
-
-        // Cycle through greetings, then trigger page reveal
-        function showNextGreeting() {
-            if (wordIndex < greetings.length) {
-                typeWord(greetings[wordIndex], () => {
-                    wordIndex++;
-                    showNextGreeting();
-                });
-            } else {
-                // Show logo inside laptop screen
-                if (logoContainer) {
-                    logoContainer.classList.remove('opacity-0');
-                    logoContainer.classList.add('opacity-100');
-                }
-                
-                // Fade out splash and start page reconstruction
-                setTimeout(() => {
-                    splash.classList.add('fade-out');
-                    document.body.style.overflow = 'auto';
-                    
-                    // Trigger staggered page reveal after splash fades
-                    setTimeout(revealPage, 600);
-                }, 1000);
-            }
-        }
-
         // Staggered page reveal — reconstructs the page section by section
         function revealPage() {
             // First: nav slides down
@@ -450,6 +398,17 @@
             setTimeout(setupScrollObserver, 1500);
         }
 
+        // Instant page reveal for return visits in the same session
+        function revealPageInstantly() {
+            if (nav) {
+                nav.classList.add('page-nav-revealed');
+            }
+            sections.forEach((section) => {
+                section.classList.add('revealed');
+            });
+            setupScrollObserver();
+        }
+
         // Scroll observer: re-reveals sections on scroll back into view,
         // and hides them when scrolled out
         function setupScrollObserver() {
@@ -467,6 +426,78 @@
             });
 
             sections.forEach(section => observer.observe(section));
+        }
+
+        // Check if splash screen was already shown in this session
+        const splashShown = sessionStorage.getItem('ch_biostech_splash_shown');
+
+        if (splashShown) {
+            // Skip splash animation and show page instantly
+            if (splash) {
+                splash.style.display = 'none';
+            }
+            document.body.style.overflow = 'auto';
+            revealPageInstantly();
+        } else {
+            // Mark as shown for the rest of the session
+            sessionStorage.setItem('ch_biostech_splash_shown', 'true');
+            
+            // Prevent scroll during splash screen
+            document.body.style.overflow = 'hidden';
+
+            const greetings = ["Mbote...", "Jambo...", "Moyo...", "Bonjour !"];
+            let wordIndex = 0;
+
+            // Function to type a word character by character
+            function typeWord(word, callback) {
+                let charIndex = 0;
+                textElement.textContent = '';
+                
+                // Blinking cursor
+                const cursor = document.createElement('span');
+                cursor.className = 'inline-block w-2 h-5 bg-secondary ml-1 animate-pulse';
+                textElement.appendChild(cursor);
+
+                const interval = setInterval(() => {
+                    if (charIndex < word.length) {
+                        cursor.insertAdjacentText('beforebegin', word[charIndex]);
+                        charIndex++;
+                    } else {
+                        clearInterval(interval);
+                        setTimeout(callback, 500);
+                    }
+                }, 70);
+            }
+
+            // Cycle through greetings, then trigger page reveal
+            function showNextGreeting() {
+                if (wordIndex < greetings.length) {
+                    typeWord(greetings[wordIndex], () => {
+                        wordIndex++;
+                        showNextGreeting();
+                    });
+                } else {
+                    // Show logo inside laptop screen
+                    if (logoContainer) {
+                        logoContainer.classList.remove('opacity-0');
+                        logoContainer.classList.add('opacity-100');
+                    }
+                    
+                    // Fade out splash and start page reconstruction
+                    setTimeout(() => {
+                        splash.classList.add('fade-out');
+                        document.body.style.overflow = 'auto';
+                        
+                        // Trigger staggered page reveal after splash fades
+                        setTimeout(revealPage, 600);
+                    }, 1000);
+                }
+            }
+
+            // Start typing after the laptop screen lights up (~2s)
+            setTimeout(() => {
+                showNextGreeting();
+            }, 2200);
         }
 
         // Load Dynamic Featured Products from API
