@@ -1,5 +1,5 @@
 (function () {
-  var PHONE = "243999581936";
+  var PHONE = "243893993399";
   var RATE = 2500; // taux indicatif implicite dans l'offre CV : 5 000 FC = 2 USD
 
   var SERVICES = {
@@ -52,11 +52,18 @@
   qty.addEventListener("input", compute);
   compute();
 
+  function makeRef() {
+    var d = new Date(), a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+    for (var i = 0; i < 4; i++) s += a[Math.floor(Math.random() * a.length)];
+    return "LPP-" + String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + "-" + s;
+  }
+
   $("quote-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var r = compute();
     var name = $("name").value.trim(), fac = $("fac").value.trim(), msg = $("msg").value.trim();
-    var lines = ["Bonjour Landu,", ""];
+    var ref = makeRef();
+    var lines = ["Bonjour Landu,", "", "Référence : " + ref];
     lines.push("Je souhaite un devis pour : " + r.s.label + (r.s.qty ? " (" + r.q + " " + r.s.unit + ")" : "") + ".");
     lines.push("Estimation affichée : " + r.main + ".");
     if (name) lines.push("Nom : " + name);
